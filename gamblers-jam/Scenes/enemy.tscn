@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bnwi36324b864"]
+
+[ext_resource type="Script" uid="uid://cjmsmis0885ld" path="res://Scripts/Enemy.cs" id="1_1f0kj"]
+[ext_resource type="Texture2D" uid="uid://82ac5obfdk8x" path="res://Sprites/Ghoul.png" id="1_hghv2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1f0kj"]
+atlas = ExtResource("1_hghv2")
+region = Rect2(0, 0, 24, 45)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vk7b5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1f0kj")
+}],
+"loop": 1,
+"name": &"Ghoul",
+"speed": 5.0
+}]
+
+[node name="Enemy" type="Node2D" unique_id=874529758]
+script = ExtResource("1_1f0kj")
+
+[node name="Timer" type="Timer" parent="." unique_id=1198651629]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=602728023]
+sprite_frames = SubResource("SpriteFrames_vk7b5")
+animation = &"Ghoul"

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bkpyoq5jlaqmr"]
+
+[ext_resource type="PackedScene" uid="uid://br8iqsw2xkxwe" path="res://Scenes/SlotMachine.tscn" id="1_r7jfx"]
+
+[node name="Node2D" type="Node2D" unique_id=806877012]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=246535327]
+
+[node name="SlotMachine" parent="." unique_id=715336859 instance=ExtResource("1_r7jfx")]
+position = Vector2(-73, -63)
