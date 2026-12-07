@@ -26,3 +26,13 @@ script = ExtResource("1_1f0kj")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=602728023]
 sprite_frames = SubResource("SpriteFrames_vk7b5")
 animation = &"Ghoul"
+
+[node name="Button" type="Button" parent="." unique_id=132909934]
+offset_left = -9.0
+offset_top = -16.0
+offset_right = 7.0
+offset_bottom = 15.0
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1647411097]
+offset_right = 40.0
+offset_bottom = 40.0

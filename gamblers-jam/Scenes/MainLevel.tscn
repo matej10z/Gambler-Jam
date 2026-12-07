@@ -1,10 +1,28 @@
 [gd_scene format=3 uid="uid://bkpyoq5jlaqmr"]
 
 [ext_resource type="PackedScene" uid="uid://br8iqsw2xkxwe" path="res://Scenes/SlotMachine.tscn" id="1_r7jfx"]
+[ext_resource type="PackedScene" uid="uid://4iwg023utsno" path="res://Scenes/player.tscn" id="2_8vsrk"]
+[ext_resource type="PackedScene" uid="uid://bnwi36324b864" path="res://Scenes/enemy.tscn" id="3_c77c4"]
 
 [node name="Node2D" type="Node2D" unique_id=806877012]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=246535327]
 
 [node name="SlotMachine" parent="." unique_id=715336859 instance=ExtResource("1_r7jfx")]
-position = Vector2(-73, -63)
+position = Vector2(-97, 3)
+
+[node name="Player" parent="." unique_id=1225273705 instance=ExtResource("2_8vsrk")]
+position = Vector2(-51, 18)
+
+[node name="Enemy" parent="." unique_id=874529758 instance=ExtResource("3_c77c4")]
+position = Vector2(23, -10)
+name = "Ghoul"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=853622037]
+z_index = -1
+offset_left = -163.0
+offset_top = -92.0
+offset_right = 171.0
+offset_bottom = 104.0
+mouse_filter = 2
+color = Color(0.043137256, 0.0627451, 0.08627451, 1)
