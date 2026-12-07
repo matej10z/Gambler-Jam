@@ -4,15 +4,16 @@ using System.Collections.Generic;
 
 public partial class Enemy : Node2D
 {
-	[Export]
-	string name;
-	Timer attackTimer;
+	
 	int health;
+	int maxHealth;
 	List<string> actions = new List<string>();
 	Node2D player;
 	Node2D slotMachine;
 	Button button;
+	Timer attackTimer;
 	TextureProgressBar bar;
+	
 	public override void _Ready()
 	{
 		attackTimer = GetNode<Timer>("Timer");
@@ -23,23 +24,34 @@ public partial class Enemy : Node2D
 		attackTimer.Start(-3);
 		attackTimer.Timeout += Attack;
 		button.Pressed += Pressed;
+		
+		
+	}
+
+	public override void _Process(double delta)
+	{
+		bar.Value = health;
+	}
+	public void Pressed()
+	{
+		slotMachine.Call("ClickedEnemy", this);
+	}
+	public void Reset(string name)
+	{
 		switch (name)
 		{
 			case "Ghoul":
 			actions.Add("Bite");
+			maxHealth = 15;
+			GD.Print($"Reset as {name}");
 				break;
 			case "Bat":
 				break;
 
 		}
-	}
-
-	public override void _Process(double delta)
-	{
-	}
-	public void Pressed()
-	{
-		slotMachine.Call("ClickedEnemy", this);
+		health = maxHealth;
+		bar.MaxValue = maxHealth;
+		bar.Value = health;
 	}
 	public void Attack()
 	{

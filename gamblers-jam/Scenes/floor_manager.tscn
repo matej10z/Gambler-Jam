@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b2hp7vingjnvs"]
+
+[ext_resource type="Script" uid="uid://d6bo6fmgd7tj" path="res://Scripts/FloorManager.cs" id="1_ews86"]
+
+[node name="FloorManager" type="Node2D" unique_id=1948626104]
+script = ExtResource("1_ews86")
+
+[node name="StartButton" type="TextureButton" parent="." unique_id=1983431869]
+offset_right = 40.0
+offset_bottom = 40.0

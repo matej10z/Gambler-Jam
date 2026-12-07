@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cjmsmis0885ld" path="res://Scripts/Enemy.cs" id="1_1f0kj"]
 [ext_resource type="Texture2D" uid="uid://82ac5obfdk8x" path="res://Sprites/Ghoul.png" id="1_hghv2"]
+[ext_resource type="Texture2D" uid="uid://6p14blt1rx5j" path="res://Sprites/HealthBack.png" id="3_287tu"]
+[ext_resource type="Texture2D" uid="uid://bhx6csdcoe7jw" path="res://Sprites/HealthFront.png" id="4_0830c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1f0kj"]
 atlas = ExtResource("1_hghv2")
@@ -34,5 +36,10 @@ offset_right = 7.0
 offset_bottom = 15.0
 
 [node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1647411097]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = -22.0
+offset_top = 26.0
+offset_right = 26.0
+offset_bottom = 32.0
+nine_patch_stretch = true
+texture_under = ExtResource("3_287tu")
+texture_progress = ExtResource("4_0830c")

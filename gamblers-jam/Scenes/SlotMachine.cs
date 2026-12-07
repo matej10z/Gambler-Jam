@@ -9,7 +9,7 @@ public partial class SlotMachine : Node2D
 	public List<string> slot2 = new List<string>();
 	public List<string> slot3 = new List<string>();
 	[Export]
-	int slashDamage = 3;
+	int diamondDamage = 3;
 	string slot1Status;
 	string slot2Status;
 	string slot3Status;
@@ -32,17 +32,35 @@ public partial class SlotMachine : Node2D
 	
 	public override void _Ready()
 	{
+		wheel1Anim = GetNode<AnimatedSprite2D>("Wheel1Anim");
+		wheel2Anim = GetNode<AnimatedSprite2D>("Wheel2Anim");
+		wheel3Anim = GetNode<AnimatedSprite2D>("Wheel3Anim");
 		crank.Pressed += Cranked;
 		wheel1Button.Pressed += Wheel1Pressed;
 		wheel2Button.Pressed += Wheel2Pressed;
 		wheel3Button.Pressed += Wheel3Pressed;
-		slot1.Add("Slash");
-		
+		slot1.Add("Diamond");
 	}
 
 
 	public override void _Process(double delta)
 	{
+		if (wheel1Anim.FrameProgress == 1  )
+		{
+			wheel1Anim.Play("Blank");
+			
+		}
+		if (wheel2Anim.FrameProgress == 1)
+		{
+			wheel2Anim.Play("Blank");
+		}
+		if (wheel3Anim.FrameProgress == 1)
+		{
+			wheel3Anim.Play("Blank");
+		}
+		
+			
+		
 	}
 	public void LoadWheel(List<string> newWheel, string wheelToSwicth)
 	{
@@ -54,6 +72,9 @@ public partial class SlotMachine : Node2D
 		slot1expended = false;
 		slot2expended = false;
 		slot3expended = false;
+		wheel1Anim.Play("Spin1");
+		wheel2Anim.Play("Spin2");
+		wheel3Anim.Play("Spin3");
 		Roll(slot1, "1");
 		Roll(slot2, "2");
 		Roll(slot3, "3");
@@ -110,7 +131,7 @@ public partial class SlotMachine : Node2D
 		action = tempAction;
 		switch (action)
 		{
-			case "Slash":
+			case "Diamond":
 			pickingTarget = true;
 				break;
 		}
@@ -121,8 +142,8 @@ public partial class SlotMachine : Node2D
 		{
 			switch (action)
 			{
-				case "Slash":
-				enemy.Call("TakeDamage", slashDamage);
+				case "Diamond":
+				enemy.Call("TakeDamage", diamondDamage);
 					break;
 			}
 		}
