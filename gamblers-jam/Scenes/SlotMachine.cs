@@ -10,6 +10,7 @@ public partial class SlotMachine : Node2D
 	public List<string> slot3 = new List<string>();
 	[Export]
 	int diamondDamage = 3;
+	int chips;
 	string slot1Status;
 	string slot2Status;
 	string slot3Status;
@@ -29,17 +30,24 @@ public partial class SlotMachine : Node2D
 	AnimatedSprite2D wheel1Anim;
 	AnimatedSprite2D wheel2Anim;
 	AnimatedSprite2D wheel3Anim;
+	Node2D player;
+	[Export]
+	Label shields;
 	
 	public override void _Ready()
 	{
 		wheel1Anim = GetNode<AnimatedSprite2D>("Wheel1Anim");
 		wheel2Anim = GetNode<AnimatedSprite2D>("Wheel2Anim");
 		wheel3Anim = GetNode<AnimatedSprite2D>("Wheel3Anim");
+		player = GetNode<Node2D>("/root/Node2D/Player");
 		crank.Pressed += Cranked;
+		shields.Text = "0";
 		wheel1Button.Pressed += Wheel1Pressed;
 		wheel2Button.Pressed += Wheel2Pressed;
 		wheel3Button.Pressed += Wheel3Pressed;
-		slot1.Add("Diamond");
+		slot1.Add("Diamond1");
+		slot2.Add("Blank");
+		slot3.Add("Blank");
 	}
 
 
@@ -47,20 +55,17 @@ public partial class SlotMachine : Node2D
 	{
 		if (wheel1Anim.FrameProgress == 1  )
 		{
-			wheel1Anim.Play("Blank");
+			wheel1Anim.Play(slot1Status);
 			
 		}
 		if (wheel2Anim.FrameProgress == 1)
 		{
-			wheel2Anim.Play("Blank");
+			wheel2Anim.Play(slot2Status);
 		}
 		if (wheel3Anim.FrameProgress == 1)
 		{
-			wheel3Anim.Play("Blank");
+			wheel3Anim.Play(slot3Status);
 		}
-		
-			
-		
 	}
 	public void LoadWheel(List<string> newWheel, string wheelToSwicth)
 	{
@@ -68,7 +73,7 @@ public partial class SlotMachine : Node2D
 	}
 	public void Cranked()
 	{
-		GD.Print("shinji crack that soulja boy");
+		//GD.Print("shinji crack that soulja boy");
 		slot1expended = false;
 		slot2expended = false;
 		slot3expended = false;
@@ -78,6 +83,19 @@ public partial class SlotMachine : Node2D
 		Roll(slot1, "1");
 		Roll(slot2, "2");
 		Roll(slot3, "3");
+		if (GetCardType(slot1Status) == GetCardType(slot2Status))
+		{
+			
+		}
+		if (GetCardType(slot1Status) == GetCardType(slot1Status))
+		{
+			
+		}
+		if (GetCardType(slot1Status) == GetCardType(slot1Status))
+		{
+			
+		}
+		
 	}
 	
 
@@ -115,7 +133,7 @@ public partial class SlotMachine : Node2D
 		{
 			case "1":
 			slot1Status = rollingWheel[GD.RandRange(0, rollingWheel.Count - 1)];
-			GD.Print(slot1Status);
+			//GD.Print(slot1Status);
 				break;
 			case "2":
 			slot2Status = rollingWheel[GD.RandRange(0, rollingWheel.Count - 1)];
@@ -131,8 +149,29 @@ public partial class SlotMachine : Node2D
 		action = tempAction;
 		switch (action)
 		{
-			case "Diamond":
+			case "Diamond1":
 			pickingTarget = true;
+				break;
+			case "Diamond2":
+			pickingTarget = true;
+				break;
+			case "Diamond3":
+			pickingTarget = true;
+				break;
+			case "Clubs2":
+			player.Call("AddShields", 2);
+				break;
+			case "Clubs3":
+			player.Call("AddShields", 3);
+				break;
+			case "Clubs5":
+			player.Call("AddShields", 5);
+				break;
+			case "Chip1":
+			chips += 1;
+				break;
+			case "Chip2":
+			chips += 2;
 				break;
 		}
 	}
@@ -142,11 +181,38 @@ public partial class SlotMachine : Node2D
 		{
 			switch (action)
 			{
-				case "Diamond":
-				enemy.Call("TakeDamage", diamondDamage);
+				case "Diamond1":
+				enemy.Call("TakeDamage", diamondDamage * 1);
+					break;
+				case "Diamond2":
+				enemy.Call("TakeDamage", diamondDamage * 2);
+					break;
+					case "Diamond3":
+				enemy.Call("TakeDamage", diamondDamage * 3);
 					break;
 			}
 		}
+	}
+	public string GetCardType(string card)
+	{
+		if (card.StartsWith("Diamond")) return "Diamond";
+		if (card.StartsWith("Chip")) return "Chip";
+		if (card.StartsWith("Club")) return "Club";
+		return card;
+	}
+	public void Bonus(string status)
+	{
+		switch (GetCardType(status))
+		{
+			case "Diamond":
+
+				break;
+		}
+	}
+	public void UpdateShields(int change)
+	{
+		GD.Print(Convert.ToString(Convert.ToInt16(shields.Text) + change));
+		shields.Text = Convert.ToString(Convert.ToInt16(shields.Text) + change);
 	}
 	public void Wheel1Pressed()
 	{

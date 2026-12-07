@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dlbojj0a3odgi" path="res://Sprites/crank ball6.png" id="8_767e2"]
 [ext_resource type="Texture2D" uid="uid://ljkyw71srabb" path="res://Sprites/Wheel-Sheet.png" id="9_glh05"]
 [ext_resource type="Texture2D" uid="uid://cbqlm1kj4f72o" path="res://Sprites/SlotMachine.png" id="10_glh05"]
+[ext_resource type="FontFile" uid="uid://b0c82iug7a270" path="res://Sprites/_bitmap_font____romulus_by_pix3m-d6aokem.ttf" id="11_7juld"]
 
 [sub_resource type="Animation" id="Animation_4iwc5"]
 resource_name = "Idle"
@@ -53,6 +54,10 @@ _data = {
 atlas = ExtResource("9_glh05")
 region = Rect2(0, 0, 21, 66)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_glh05"]
+atlas = ExtResource("9_glh05")
+region = Rect2(189, 0, 21, 66)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_7juld"]
 atlas = ExtResource("9_glh05")
 region = Rect2(21, 0, 21, 66)
@@ -93,6 +98,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Blank",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_glh05")
+}],
+"loop": 1,
+"name": &"Diamond1",
 "speed": 5.0
 }, {
 "frames": [{
@@ -219,12 +232,13 @@ animations = [{
 "speed": 10.0
 }]
 
-[node name="SlotMachine" type="Node2D" unique_id=715336859 node_paths=PackedStringArray("crank", "wheel1Button", "wheel2Button", "wheel3Button")]
+[node name="SlotMachine" type="Node2D" unique_id=715336859 node_paths=PackedStringArray("crank", "wheel1Button", "wheel2Button", "wheel3Button", "shields")]
 script = ExtResource("1_bstdy")
 crank = NodePath("TextureButton")
 wheel1Button = NodePath("Wheel1Button")
 wheel2Button = NodePath("Wheel2Button")
 wheel3Button = NodePath("Wheel3Button")
+shields = NodePath("Shields")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=574064435]
 offset_left = 65.0
@@ -239,17 +253,17 @@ libraries/ = SubResource("AnimationLibrary_mjnmi")
 [node name="Wheel1Anim" type="AnimatedSprite2D" parent="." unique_id=1058357159]
 position = Vector2(-28, -11)
 sprite_frames = SubResource("SpriteFrames_vk7b5")
-animation = &"Spin3"
+animation = &"Spin2"
 
 [node name="Wheel2Anim" type="AnimatedSprite2D" parent="." unique_id=1768456388]
 position = Vector2(0, -11)
 sprite_frames = SubResource("SpriteFrames_vk7b5")
-animation = &"Blank"
+animation = &"Spin1"
 
 [node name="Wheel3Anim" type="AnimatedSprite2D" parent="." unique_id=853981431]
 position = Vector2(29, -11)
 sprite_frames = SubResource("SpriteFrames_vk7b5")
-animation = &"Blank"
+animation = &"Spin3"
 
 [node name="Wheel1Button" type="Button" parent="." unique_id=758749003]
 offset_left = -40.0
@@ -272,3 +286,12 @@ offset_bottom = 12.0
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=94560946]
 z_index = -1
 texture = ExtResource("10_glh05")
+
+[node name="Shields" type="Label" parent="." unique_id=416081996]
+offset_left = -39.0
+offset_top = 25.0
+offset_right = -26.0
+offset_bottom = 39.0
+theme_override_fonts/font = ExtResource("11_7juld")
+horizontal_alignment = 1
+vertical_alignment = 1
