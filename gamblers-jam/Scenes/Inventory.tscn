@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ch4s1t4a6nsed"]
+
+[ext_resource type="Script" uid="uid://52aa13cefdf" path="res://Scripts/Inventory.cs" id="1_4v8qb"]
+[ext_resource type="Texture2D" uid="uid://bvgoplrk66ccx" path="res://Sprites/Icons-Backround.png" id="1_ersrd"]
+[ext_resource type="Script" uid="uid://drhtk7rrv3fgl" path="res://Scenes/InvetorySlot.cs" id="3_1pi3o"]
+
+[node name="Inventory" type="GridContainer" unique_id=1869616814]
+script = ExtResource("1_4v8qb")
+
+[node name="InvetorySlot" type="TextureButton" parent="." unique_id=1566071767]
+layout_mode = 2
+texture_normal = ExtResource("1_ersrd")
+script = ExtResource("3_1pi3o")

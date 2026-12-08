@@ -209,6 +209,22 @@ public partial class SlotMachine : Node2D
 				break;
 		}
 	}
+	public string GetInventory(int d)
+	{
+		if (d <= 4)
+		{
+			return slot1[d - 1];
+		}
+		else if (d > 4 && d <= 8)
+		{
+			return slot2[d - 1];
+		}
+		else if (d > 8 && d <= 12)
+		{
+			return slot3[d - 1];
+		}
+		return "stick soem iron in your mouth and pull the trigger";
+	}
 	public void UpdateShields(int change)
 	{
 		GD.Print(Convert.ToString(Convert.ToInt16(shields.Text) + change));

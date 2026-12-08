@@ -18,16 +18,21 @@ public partial class FloorManager : Node2D
 	Node2D enemy4;
 	public override void _Ready()
 	{
-		floor = 1;
+		
 		damageMultiplier = 1f;
 		NewFloor();
+		start.Pressed += StartGame;
 	}
 	
 	public override void _Process(double delta)
 	{
 		
 	}
-
+	public void StartGame()
+	{
+		floor = 1;
+		NewFloor();
+	}
 	public void NewFloor()
 	{
 		switch (floor)

@@ -2,8 +2,17 @@
 
 [ext_resource type="Script" uid="uid://cjmsmis0885ld" path="res://Scripts/Enemy.cs" id="1_1f0kj"]
 [ext_resource type="Texture2D" uid="uid://82ac5obfdk8x" path="res://Sprites/Ghoul.png" id="1_hghv2"]
+[ext_resource type="Texture2D" uid="uid://bfyg73s7c0dbk" path="res://Sprites/Ball Bat-Sheet.png" id="2_0830c"]
 [ext_resource type="Texture2D" uid="uid://6p14blt1rx5j" path="res://Sprites/HealthBack.png" id="3_287tu"]
 [ext_resource type="Texture2D" uid="uid://bhx6csdcoe7jw" path="res://Sprites/HealthFront.png" id="4_0830c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghaa6"]
+atlas = ExtResource("2_0830c")
+region = Rect2(0, 0, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1dp5w"]
+atlas = ExtResource("2_0830c")
+region = Rect2(60, 0, 60, 60)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1f0kj"]
 atlas = ExtResource("1_hghv2")
@@ -11,6 +20,17 @@ region = Rect2(0, 0, 24, 45)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vk7b5"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghaa6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1dp5w")
+}],
+"loop": 1,
+"name": &"Bat",
+"speed": 1.25
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1f0kj")
@@ -27,7 +47,8 @@ script = ExtResource("1_1f0kj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=602728023]
 sprite_frames = SubResource("SpriteFrames_vk7b5")
-animation = &"Ghoul"
+animation = &"Bat"
+frame_progress = 0.3280887
 
 [node name="Button" type="Button" parent="." unique_id=132909934]
 offset_left = -9.0
