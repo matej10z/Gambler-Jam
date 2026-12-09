@@ -5,9 +5,13 @@ using System.Collections.Generic;
 public partial class Enemy : Node2D
 {
 	
-	int health;
-	int maxHealth;
+	public int health;
+	public int maxHealth;
+	public int dodgeChance;
+	string name;
 	List<string> actions = new List<string>();
+	[Export]
+	AnimatedSprite2D anim;
 	Node2D player;
 	Node2D slotMachine;
 	Button button;
@@ -31,21 +35,30 @@ public partial class Enemy : Node2D
 	public override void _Process(double delta)
 	{
 		bar.Value = health;
+		anim.Play(name);
 	}
 	public void Pressed()
 	{
 		slotMachine.Call("ClickedEnemy", this);
 	}
-	public void Reset(string name)
+	public void Reset(string nameGive)
 	{
+		name = nameGive;
 		switch (name)
 		{
 			case "Ghoul":
 			actions.Add("Bite");
-			maxHealth = 15;
+			actions.Add("Bite");
+			actions.Add("Ludge");
+			maxHealth = 8;
 			GD.Print($"Reset as {name}");
 				break;
 			case "Bat":
+			actions.Add("Bite");
+			actions.Add("Bite");
+			actions.Add("Ludge");
+			maxHealth = 6;
+			dodgeChance = 2;
 				break;
 
 		}
@@ -58,8 +71,10 @@ public partial class Enemy : Node2D
 		switch(actions[GD.RandRange(0, actions.Count - 1)])
 		{
 			case "Bite":
-			//GD.Print("Bites");
-			player.Call("TakeDamage", 4);
+			player.Call("TakeDamage", 2, "Blank");
+				break;
+			case "Lunge":
+			player.Call("TakeDamage", 1, "Corrosion");
 				break;
 		}
 		attackTimer.Start(-3);
@@ -67,6 +82,14 @@ public partial class Enemy : Node2D
 	public void TakeDamage(int damage)
 	{
 		GD.Print("hit");
-		health -= damage;
+		if (GD.RandRange(1, 10) <= dodgeChance)
+		{
+			GD.Print("Dodged");
+		}
+		else
+		{
+			health -= damage;
+		}
+		
 	}
 }

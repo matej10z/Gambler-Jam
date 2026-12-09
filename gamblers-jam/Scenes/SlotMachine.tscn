@@ -3,14 +3,37 @@
 [ext_resource type="Script" uid="uid://dtqw6fxeo8r45" path="res://Scenes/SlotMachine.cs" id="1_bstdy"]
 [ext_resource type="Script" uid="uid://bjl7gn824vl8t" path="res://Scripts/TextureButton.cs" id="2_dq6t6"]
 [ext_resource type="Texture2D" uid="uid://bx1s6citl8bkf" path="res://Sprites/crank ball1.png" id="3_glh05"]
+[ext_resource type="Texture2D" uid="uid://b8kp46wflsrn3" path="res://Sprites/crank ballH1.png" id="3_ivw0y"]
 [ext_resource type="Texture2D" uid="uid://rrygx8ar6p41" path="res://Sprites/crank ball2.png" id="4_7juld"]
+[ext_resource type="Texture2D" uid="uid://wd34l47chuer" path="res://Sprites/crank ballH2.png" id="4_mjnmi"]
 [ext_resource type="Texture2D" uid="uid://npw6faomkgwm" path="res://Sprites/crank ball3.png" id="5_4u8k1"]
+[ext_resource type="Texture2D" uid="uid://ciw3jgcv0mc2k" path="res://Sprites/crank ballH3.png" id="5_xlxob"]
+[ext_resource type="Texture2D" uid="uid://dw27ir0nkbmyi" path="res://Sprites/crank ballH4.png" id="6_gynv6"]
 [ext_resource type="Texture2D" uid="uid://ct8m31a0fn1ju" path="res://Sprites/crank ball4.png" id="6_tggbq"]
 [ext_resource type="Texture2D" uid="uid://cfkpe0rm7ta3f" path="res://Sprites/crank ball5.png" id="7_52qv3"]
+[ext_resource type="Texture2D" uid="uid://l8qvtq8ep2d7" path="res://Sprites/crank ballH5.png" id="7_mc7p0"]
+[ext_resource type="Texture2D" uid="uid://dfdr8ud316tkr" path="res://Sprites/crank ballH6.png" id="8_0sinn"]
 [ext_resource type="Texture2D" uid="uid://dlbojj0a3odgi" path="res://Sprites/crank ball6.png" id="8_767e2"]
 [ext_resource type="Texture2D" uid="uid://ljkyw71srabb" path="res://Sprites/Wheel-Sheet.png" id="9_glh05"]
 [ext_resource type="Texture2D" uid="uid://cbqlm1kj4f72o" path="res://Sprites/SlotMachine.png" id="10_glh05"]
 [ext_resource type="FontFile" uid="uid://b0c82iug7a270" path="res://Sprites/_bitmap_font____romulus_by_pix3m-d6aokem.ttf" id="11_7juld"]
+[ext_resource type="Texture2D" uid="uid://bnajfqro37een" path="res://Sprites/WheelIcons-Sheet.png" id="16_mjnmi"]
+
+[sub_resource type="Animation" id="Animation_ekyhq"]
+resource_name = "Hover"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_ivw0y"), ExtResource("4_mjnmi"), ExtResource("5_xlxob"), ExtResource("6_gynv6"), ExtResource("7_mc7p0"), ExtResource("8_0sinn")]
+}
 
 [sub_resource type="Animation" id="Animation_4iwc5"]
 resource_name = "Idle"
@@ -46,6 +69,7 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_mjnmi"]
 _data = {
+&"Hover": SubResource("Animation_ekyhq"),
 &"Idle": SubResource("Animation_4iwc5"),
 &"RESET": SubResource("Animation_ivw0y")
 }
@@ -54,9 +78,37 @@ _data = {
 atlas = ExtResource("9_glh05")
 region = Rect2(0, 0, 21, 66)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_glh05"]
-atlas = ExtResource("9_glh05")
-region = Rect2(189, 0, 21, 66)
+[sub_resource type="AtlasTexture" id="AtlasTexture_gynv6"]
+atlas = ExtResource("16_mjnmi")
+region = Rect2(126, 0, 21, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mc7p0"]
+atlas = ExtResource("16_mjnmi")
+region = Rect2(126, 0, 21, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0sinn"]
+atlas = ExtResource("16_mjnmi")
+region = Rect2(0, 0, 21, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekyhq"]
+atlas = ExtResource("16_mjnmi")
+region = Rect2(21, 0, 21, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_akrk8"]
+atlas = ExtResource("16_mjnmi")
+region = Rect2(42, 0, 21, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8dfvw"]
+atlas = ExtResource("16_mjnmi")
+region = Rect2(63, 0, 21, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6oclk"]
+atlas = ExtResource("16_mjnmi")
+region = Rect2(84, 0, 21, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82gwb"]
+atlas = ExtResource("16_mjnmi")
+region = Rect2(105, 0, 21, 66)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7juld"]
 atlas = ExtResource("9_glh05")
@@ -102,10 +154,66 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_glh05")
+"texture": SubResource("AtlasTexture_gynv6")
+}],
+"loop": 1,
+"name": &"Chip1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mc7p0")
+}],
+"loop": 1,
+"name": &"Chip2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0sinn")
 }],
 "loop": 1,
 "name": &"Diamond1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekyhq")
+}],
+"loop": 1,
+"name": &"Diamond2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_akrk8")
+}],
+"loop": 1,
+"name": &"Diamond3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8dfvw")
+}],
+"loop": 1,
+"name": &"Spade2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6oclk")
+}],
+"loop": 1,
+"name": &"Spade3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82gwb")
+}],
+"loop": 1,
+"name": &"Spade5",
 "speed": 5.0
 }, {
 "frames": [{
@@ -232,13 +340,14 @@ animations = [{
 "speed": 10.0
 }]
 
-[node name="SlotMachine" type="Node2D" unique_id=715336859 node_paths=PackedStringArray("crank", "wheel1Button", "wheel2Button", "wheel3Button", "shields")]
+[node name="SlotMachine" type="Node2D" unique_id=715336859 node_paths=PackedStringArray("crank", "wheel1Button", "wheel2Button", "wheel3Button", "shields", "cooldown")]
 script = ExtResource("1_bstdy")
 crank = NodePath("TextureButton")
 wheel1Button = NodePath("Wheel1Button")
 wheel2Button = NodePath("Wheel2Button")
 wheel3Button = NodePath("Wheel3Button")
 shields = NodePath("Shields")
+cooldown = NodePath("Cooldown")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=574064435]
 offset_left = 65.0
@@ -253,7 +362,7 @@ libraries/ = SubResource("AnimationLibrary_mjnmi")
 [node name="Wheel1Anim" type="AnimatedSprite2D" parent="." unique_id=1058357159]
 position = Vector2(-28, -11)
 sprite_frames = SubResource("SpriteFrames_vk7b5")
-animation = &"Spin2"
+animation = &"Diamond3"
 
 [node name="Wheel2Anim" type="AnimatedSprite2D" parent="." unique_id=1768456388]
 position = Vector2(0, -11)
@@ -295,3 +404,6 @@ offset_bottom = 39.0
 theme_override_fonts/font = ExtResource("11_7juld")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Cooldown" type="Timer" parent="." unique_id=1393894460]
+one_shot = true

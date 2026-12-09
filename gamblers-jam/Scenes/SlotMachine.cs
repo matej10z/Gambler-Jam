@@ -1,13 +1,14 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime;
 
 public partial class SlotMachine : Node2D
 {
-	public List<string> slot1 = new List<string>();
-	public List<string> slot2 = new List<string>();
-	public List<string> slot3 = new List<string>();
+	public List<string> slot1 = new List<string>(){"Chip2", "Blank", "Diamond2", "Blank", };
+	public List<string> slot2 = new List<string>(){"Diamond2", "Diamond1", "Diamond3", "Spade2", };
+	public List<string> slot3 = new List<string>(){"Spade3", "blank", "Diamond1", "Chip1", };
 	[Export]
 	int diamondDamage = 3;
 	int chips;
@@ -33,6 +34,8 @@ public partial class SlotMachine : Node2D
 	Node2D player;
 	[Export]
 	Label shields;
+	[Export]
+	Timer cooldown;
 	
 	public override void _Ready()
 	{
@@ -45,9 +48,9 @@ public partial class SlotMachine : Node2D
 		wheel1Button.Pressed += Wheel1Pressed;
 		wheel2Button.Pressed += Wheel2Pressed;
 		wheel3Button.Pressed += Wheel3Pressed;
-		slot1.Add("Diamond1");
-		slot2.Add("Blank");
-		slot3.Add("Blank");
+		//slot1.Add("Diamond1");
+		//slot2.Add("Blank");
+		//slot3.Add("Blank");
 	}
 
 
@@ -56,7 +59,6 @@ public partial class SlotMachine : Node2D
 		if (wheel1Anim.FrameProgress == 1  )
 		{
 			wheel1Anim.Play(slot1Status);
-			
 		}
 		if (wheel2Anim.FrameProgress == 1)
 		{
@@ -73,29 +75,31 @@ public partial class SlotMachine : Node2D
 	}
 	public void Cranked()
 	{
-		//GD.Print("shinji crack that soulja boy");
-		slot1expended = false;
-		slot2expended = false;
-		slot3expended = false;
-		wheel1Anim.Play("Spin1");
-		wheel2Anim.Play("Spin2");
-		wheel3Anim.Play("Spin3");
-		Roll(slot1, "1");
-		Roll(slot2, "2");
-		Roll(slot3, "3");
-		if (GetCardType(slot1Status) == GetCardType(slot2Status))
+		if (cooldown.TimeLeft == 0)
 		{
-			
+			cooldown.Start(3);
+			slot1expended = false;
+			slot2expended = false;
+			slot3expended = false;
+			wheel1Anim.Play("Spin1");
+			wheel2Anim.Play("Spin2");
+			wheel3Anim.Play("Spin3");
+			Roll(slot1, "1");
+			Roll(slot2, "2");
+			Roll(slot3, "3");
+			if (GetCardType(slot1Status) == GetCardType(slot2Status))
+			{
+				
+			}
+			if (GetCardType(slot1Status) == GetCardType(slot1Status))
+			{
+				
+			}
+			if (GetCardType(slot1Status) == GetCardType(slot1Status))
+			{
+				
+			}
 		}
-		if (GetCardType(slot1Status) == GetCardType(slot1Status))
-		{
-			
-		}
-		if (GetCardType(slot1Status) == GetCardType(slot1Status))
-		{
-			
-		}
-		
 	}
 	
 
@@ -133,7 +137,6 @@ public partial class SlotMachine : Node2D
 		{
 			case "1":
 			slot1Status = rollingWheel[GD.RandRange(0, rollingWheel.Count - 1)];
-			//GD.Print(slot1Status);
 				break;
 			case "2":
 			slot2Status = rollingWheel[GD.RandRange(0, rollingWheel.Count - 1)];
@@ -158,13 +161,13 @@ public partial class SlotMachine : Node2D
 			case "Diamond3":
 			pickingTarget = true;
 				break;
-			case "Clubs2":
+			case "Spade2":
 			player.Call("AddShields", 2);
 				break;
-			case "Clubs3":
+			case "Spade3":
 			player.Call("AddShields", 3);
 				break;
-			case "Clubs5":
+			case "Spade5":
 			player.Call("AddShields", 5);
 				break;
 			case "Chip1":
@@ -198,6 +201,7 @@ public partial class SlotMachine : Node2D
 		if (card.StartsWith("Diamond")) return "Diamond";
 		if (card.StartsWith("Chip")) return "Chip";
 		if (card.StartsWith("Club")) return "Club";
+		if (card.StartsWith("Spade")) return "Spade";
 		return card;
 	}
 	public void Bonus(string status)
@@ -209,21 +213,10 @@ public partial class SlotMachine : Node2D
 				break;
 		}
 	}
-	public string GetInventory(int d)
+	public List<string> GetInventory2()
 	{
-		if (d <= 4)
-		{
-			return slot1[d - 1];
-		}
-		else if (d > 4 && d <= 8)
-		{
-			return slot2[d - 1];
-		}
-		else if (d > 8 && d <= 12)
-		{
-			return slot3[d - 1];
-		}
-		return "stick soem iron in your mouth and pull the trigger";
+		List<string> onePlusTwo = slot1.Concat(slot2).ToList();
+		return onePlusTwo.Concat(slot3).ToList();
 	}
 	public void UpdateShields(int change)
 	{
@@ -242,5 +235,16 @@ public partial class SlotMachine : Node2D
 	public void Wheel3Pressed()
 	{
 		WheelPressed("3");
+	}
+	public bool CanIHover()
+	{
+		if (cooldown.TimeLeft == 0)
+		{
+			return true;
+		}
+		else
+		{
+			return false;
+		}
 	}
 }

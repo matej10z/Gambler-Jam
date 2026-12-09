@@ -1,30 +1,103 @@
 using Godot;
 using System;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
 
-public partial class Inventory : GridContainer
+public partial class Inventory : Node2D
 {
 
 	[Export]
 	PackedScene CellScene;
+	[Export]
+	GridContainer stash;
+	[Export]
+	GridContainer wheels;
 	SlotMachine slotMachine;
+	InvetorySlot selectedStash;
+	string selected;
+	bool hasSelected;
+	List<string> stashInv = new List<string>(){"Diamond2"};
+	List<string> slotInv = new List<string>();
 	public override void _Ready()
 	{
 		slotMachine = GetNode<SlotMachine>("/root/Node2D/SlotMachine");
-		Columns = 4;
+		//OpenInventory();
+		stash.Position = new Vector2(this.Position.X + 150, stash.Position.Y);
+	}
+	public void OpenInventory()
+	{
+		wheels.Columns = 4;
+		stash.Columns = 2;
+		slotInv = slotMachine.GetInventory2();
 		for (int i = 0; i < 12; i++)
 		{
-			var cell = CellScene.Instantiate<InvetorySlot>();
-			cell.Setup(i, slotMachine.GetInventory(i));
+			InvetorySlot cell = CellScene.Instantiate<InvetorySlot>();
+			cell.Setup(i, slotInv[i]);
 			cell.CellClicked += OnCellClicked;
-			AddChild(cell);
+			wheels.AddChild(cell);
+		}
+		OpenStash();
+	}
+	public void CloseInventory()
+	{
+		foreach (Node child in stash.GetChildren())
+		{
+			child.QueueFree();
+		}
+		foreach (Node child in wheels.GetChildren())
+		{
+			child.QueueFree();
 		}
 	}
-
-	private void OnCellClicked(int index)
+	private void OnCellClicked(int index, InvetorySlot cell)
 	{
-		GD.Print("cellClicked");
+		if (hasSelected == true)
+		{
+			hasSelected = false;
+			if (cell.type != "Blank")
+			{
+				stashInv.Remove(selectedStash.type);
+				stashInv.Add(cell.type);
+				selectedStash.type = cell.type;
+			}
+			else
+			{
+				stashInv.Remove(selectedStash.type);
+				selectedStash.QueueFree();
+			}
+			cell.type = selected;
+			cell.Setup(cell.index, cell.type);
+			selectedStash.Setup(selectedStash.index, selectedStash.type);
+		}
+		else if(cell.type != "Blank")
+		{
+			stashInv.Add(cell.type);
+			cell.type = "Blank";
+			cell.Setup(cell.index, cell.type);
+			foreach (Node child in stash.GetChildren())
+			{
+				child.QueueFree();
+			}
+			OpenStash();
+		}
 	}
-	public override void _Process(double delta)
+	public void OpenStash()
 	{
+		foreach(string s in stashInv)
+		{
+			int i = 1;
+			InvetorySlot cell = CellScene.Instantiate<InvetorySlot>();
+			cell.Setup(i, s);
+			cell.CellClicked += OnStashCellClicked;
+			stash.AddChild(cell);
+			i++;
+		}
+	}
+	private void OnStashCellClicked(int index, InvetorySlot cell)
+	{
+		selectedStash = cell;
+		hasSelected = true;
+		selected = cell.type;
+		GD.Print(cell);
 	}
 }

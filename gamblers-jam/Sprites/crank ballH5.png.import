@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvgoplrk66ccx"
-path="res://.godot/imported/Icons-Backround.png-92729d4166cd28b0c93d9d7a9a8cb973.ctex"
+uid="uid://l8qvtq8ep2d7"
+path="res://.godot/imported/crank ballH5.png-9ba86debb93d34f05c9e26b30ec7933d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Icons-Backround.png"
-dest_files=["res://.godot/imported/Icons-Backround.png-92729d4166cd28b0c93d9d7a9a8cb973.ctex"]
+source_file="res://Sprites/crank ballH5.png"
+dest_files=["res://.godot/imported/crank ballH5.png-9ba86debb93d34f05c9e26b30ec7933d.ctex"]
 
 [params]
 

@@ -31,6 +31,11 @@ animations = [{
 "name": &"Bat",
 "speed": 1.25
 }, {
+"frames": [],
+"loop": 1,
+"name": &"Blank",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1f0kj")
@@ -40,15 +45,15 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Enemy" type="Node2D" unique_id=874529758]
+[node name="Enemy" type="Node2D" unique_id=874529758 node_paths=PackedStringArray("anim")]
 script = ExtResource("1_1f0kj")
+anim = NodePath("Sprite")
 
 [node name="Timer" type="Timer" parent="." unique_id=1198651629]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=602728023]
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=602728023]
 sprite_frames = SubResource("SpriteFrames_vk7b5")
-animation = &"Bat"
-frame_progress = 0.3280887
+animation = &"Blank"
 
 [node name="Button" type="Button" parent="." unique_id=132909934]
 offset_left = -9.0

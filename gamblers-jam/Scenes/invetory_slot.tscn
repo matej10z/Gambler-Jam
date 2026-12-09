@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://be87i8inhfdq4"]
+
+[ext_resource type="Script" uid="uid://drhtk7rrv3fgl" path="res://Scenes/InvetorySlot.cs" id="1_e1yr2"]
+
+[node name="InvetorySlot" type="TextureButton" unique_id=1393898626]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_e1yr2")
