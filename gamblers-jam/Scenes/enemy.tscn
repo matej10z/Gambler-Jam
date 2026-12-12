@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bfyg73s7c0dbk" path="res://Sprites/Ball Bat-Sheet.png" id="2_0830c"]
 [ext_resource type="Texture2D" uid="uid://6p14blt1rx5j" path="res://Sprites/HealthBack.png" id="3_287tu"]
 [ext_resource type="Texture2D" uid="uid://bhx6csdcoe7jw" path="res://Sprites/HealthFront.png" id="4_0830c"]
+[ext_resource type="Texture2D" uid="uid://cyioy7bltqm0y" path="res://Sprites/Effects-Sheet.png" id="6_ghaa6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ghaa6"]
 atlas = ExtResource("2_0830c")
@@ -45,9 +46,58 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Enemy" type="Node2D" unique_id=874529758 node_paths=PackedStringArray("anim")]
+[sub_resource type="AtlasTexture" id="AtlasTexture_auwsv"]
+atlas = ExtResource("6_ghaa6")
+region = Rect2(0, 0, 20, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8uf12"]
+atlas = ExtResource("6_ghaa6")
+region = Rect2(20, 0, 20, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_po0sg"]
+atlas = ExtResource("6_ghaa6")
+region = Rect2(40, 0, 20, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_haro7"]
+atlas = ExtResource("6_ghaa6")
+region = Rect2(60, 0, 20, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56vhr"]
+atlas = ExtResource("6_ghaa6")
+region = Rect2(80, 0, 20, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rllud"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_auwsv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8uf12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_po0sg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_haro7")
+}],
+"loop": 1,
+"name": &"Bite",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_56vhr")
+}],
+"loop": 1,
+"name": &"Blank",
+"speed": 5.0
+}]
+
+[node name="Enemy" type="Node2D" unique_id=874529758 node_paths=PackedStringArray("anim", "fX")]
 script = ExtResource("1_1f0kj")
 anim = NodePath("Sprite")
+fX = NodePath("FX")
 
 [node name="Timer" type="Timer" parent="." unique_id=1198651629]
 
@@ -69,3 +119,7 @@ offset_bottom = 32.0
 nine_patch_stretch = true
 texture_under = ExtResource("3_287tu")
 texture_progress = ExtResource("4_0830c")
+
+[node name="FX" type="AnimatedSprite2D" parent="." unique_id=1132379064]
+sprite_frames = SubResource("SpriteFrames_rllud")
+animation = &"Blank"

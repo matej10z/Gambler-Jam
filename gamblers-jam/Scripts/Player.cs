@@ -6,6 +6,7 @@ public partial class Player : Node2D
 {
 	[Export]
 	public int health;
+	public int maxHealth;
 	public int shields;
 	public int mana;
 	bool poisoned = true;

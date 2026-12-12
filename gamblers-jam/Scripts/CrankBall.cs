@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class TextureButton : Godot.TextureButton
+public partial class CrankBall : Godot.TextureButton
 {
 	AnimationPlayer anim;
 	SlotMachine slotMachine;

@@ -1,10 +1,26 @@
 [gd_scene format=3 uid="uid://b2hp7vingjnvs"]
 
 [ext_resource type="Script" uid="uid://d6bo6fmgd7tj" path="res://Scripts/FloorManager.cs" id="1_ews86"]
+[ext_resource type="Texture2D" uid="uid://pgkvrrqkmjbd" path="res://Sprites/Blank.png" id="2_wstqo"]
 
-[node name="FloorManager" type="Node2D" unique_id=1948626104]
+[node name="FloorManager" type="Node2D" unique_id=1948626104 node_paths=PackedStringArray("start", "optionAButton", "optionBButton")]
 script = ExtResource("1_ews86")
+start = NodePath("StartButton")
+optionAButton = NodePath("OptionA")
+optionBButton = NodePath("OptionB")
 
 [node name="StartButton" type="TextureButton" parent="." unique_id=1983431869]
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="OptionA" type="TextureButton" parent="." unique_id=1527762686]
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("2_wstqo")
+
+[node name="OptionB" type="TextureButton" parent="." unique_id=1211345765]
+offset_left = 77.0
+offset_top = -1.0
+offset_right = 117.0
+offset_bottom = 39.0
+texture_normal = ExtResource("2_wstqo")

@@ -6,11 +6,11 @@ using System.Runtime;
 
 public partial class SlotMachine : Node2D
 {
-	public List<string> slot1 = new List<string>(){"Chip2", "Blank", "Diamond2", "Blank", };
-	public List<string> slot2 = new List<string>(){"Diamond2", "Diamond1", "Diamond3", "Spade2", };
-	public List<string> slot3 = new List<string>(){"Spade3", "blank", "Diamond1", "Chip1", };
+	public List<string> slot1 = new List<string>(){"Chip2", "Blank", "Diamond2", "Blank"};
+	public List<string> slot2 = new List<string>(){"Diamond2", "Diamond1", "Diamond3", "Spade2"};
+	public List<string> slot3 = new List<string>(){"Spade3", "Blank", "Diamond1", "Chip1"};
 	[Export]
-	int diamondDamage = 3;
+	int diamondDamage = 1;
 	int chips;
 	string slot1Status;
 	string slot2Status;
@@ -28,6 +28,8 @@ public partial class SlotMachine : Node2D
 	Button wheel2Button;
 	[Export]
 	Button wheel3Button;
+	[Export]
+	AnimatedSprite2D anim;
 	AnimatedSprite2D wheel1Anim;
 	AnimatedSprite2D wheel2Anim;
 	AnimatedSprite2D wheel3Anim;
@@ -68,6 +70,10 @@ public partial class SlotMachine : Node2D
 		{
 			wheel3Anim.Play(slot3Status);
 		}
+		if (anim.FrameProgress == 1)
+		{
+			anim.Play("Idle");
+		}
 	}
 	public void LoadWheel(List<string> newWheel, string wheelToSwicth)
 	{
@@ -78,6 +84,7 @@ public partial class SlotMachine : Node2D
 		if (cooldown.TimeLeft == 0)
 		{
 			cooldown.Start(3);
+			anim.Play("Crank");
 			slot1expended = false;
 			slot2expended = false;
 			slot3expended = false;

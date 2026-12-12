@@ -12,18 +12,27 @@ public partial class Inventory : Node2D
 	GridContainer stash;
 	[Export]
 	GridContainer wheels;
+	[Export]
+	Label swapsText;
 	SlotMachine slotMachine;
 	InvetorySlot selectedStash;
+	int swaps;
+	public int maxSwaps = 3;
 	string selected;
 	bool hasSelected;
-	List<string> stashInv = new List<string>(){"Diamond2"};
+	public List<string> stashInv = new List<string>(){"Diamond2", "Spade2"};
 	List<string> slotInv = new List<string>();
 	public override void _Ready()
 	{
 		slotMachine = GetNode<SlotMachine>("/root/Node2D/SlotMachine");
+		//ResetSwaps();
 		//OpenInventory();
 		stash.Position = new Vector2(this.Position.X + 150, stash.Position.Y);
 	}
+    public override void _Process(double delta)
+    {
+		swapsText.Text = ($"{swaps} / {maxSwaps}");
+    }
 	public void OpenInventory()
 	{
 		wheels.Columns = 4;
@@ -51,11 +60,12 @@ public partial class Inventory : Node2D
 	}
 	private void OnCellClicked(int index, InvetorySlot cell)
 	{
-		if (hasSelected == true)
+		if (hasSelected == true && swaps != 0)
 		{
 			hasSelected = false;
 			if (cell.type != "Blank")
 			{
+				GD.Print(swaps);
 				stashInv.Remove(selectedStash.type);
 				stashInv.Add(cell.type);
 				selectedStash.type = cell.type;
@@ -68,8 +78,9 @@ public partial class Inventory : Node2D
 			cell.type = selected;
 			cell.Setup(cell.index, cell.type);
 			selectedStash.Setup(selectedStash.index, selectedStash.type);
+			swaps -= 1;
 		}
-		else if(cell.type != "Blank")
+		else if(cell.type != "Blank" && hasSelected == false)
 		{
 			stashInv.Add(cell.type);
 			cell.type = "Blank";
@@ -99,5 +110,9 @@ public partial class Inventory : Node2D
 		hasSelected = true;
 		selected = cell.type;
 		GD.Print(cell);
+	}
+	public void ResetSwaps()
+	{
+		swaps = maxSwaps;
 	}
 }

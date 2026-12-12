@@ -30,7 +30,7 @@ mouse_filter = 2
 color = Color(0.043137256, 0.0627451, 0.08627451, 1)
 
 [node name="FloorManager" parent="." unique_id=1948626104 node_paths=PackedStringArray("enemy1", "enemy2", "enemy3", "enemy4") instance=ExtResource("4_o15vh")]
-position = Vector2(103, -82)
+position = Vector2(-49, -16)
 enemy1 = NodePath("../Enemy")
 enemy2 = NodePath("../Enemy2")
 enemy3 = NodePath("../Enemy3")

@@ -12,6 +12,8 @@ public partial class Enemy : Node2D
 	List<string> actions = new List<string>();
 	[Export]
 	AnimatedSprite2D anim;
+	[Export]
+	AnimatedSprite2D fX;
 	Node2D player;
 	Node2D slotMachine;
 	Button button;
@@ -28,7 +30,7 @@ public partial class Enemy : Node2D
 		attackTimer.Start(-3);
 		attackTimer.Timeout += Attack;
 		button.Pressed += Pressed;
-		
+		fX.AnimationFinished += FxIntoIdle;
 		
 	}
 
@@ -72,6 +74,7 @@ public partial class Enemy : Node2D
 		{
 			case "Bite":
 			player.Call("TakeDamage", 2, "Blank");
+			fX.Play("Bite");
 				break;
 			case "Lunge":
 			player.Call("TakeDamage", 1, "Corrosion");
@@ -91,5 +94,9 @@ public partial class Enemy : Node2D
 			health -= damage;
 		}
 		
+	}
+	public void FxIntoIdle()
+	{
+		fX.Play("Blank");
 	}
 }
