@@ -31,6 +31,7 @@ public partial class Enemy : Node2D
 		attackTimer.Timeout += Attack;
 		button.Pressed += Pressed;
 		fX.AnimationFinished += FxIntoIdle;
+		FxIntoIdle();
 		
 	}
 
@@ -45,22 +46,30 @@ public partial class Enemy : Node2D
 	}
 	public void Reset(string nameGive)
 	{
+		actions.Clear();
 		name = nameGive;
 		switch (name)
 		{
 			case "Ghoul":
 			actions.Add("Bite");
 			actions.Add("Bite");
-			actions.Add("Ludge");
+			actions.Add("Lunge");
 			maxHealth = 8;
-			GD.Print($"Reset as {name}");
+			dodgeChance = 0;
 				break;
 			case "Bat":
 			actions.Add("Bite");
 			actions.Add("Bite");
-			actions.Add("Ludge");
+			actions.Add("Lunge");
 			maxHealth = 6;
 			dodgeChance = 2;
+				break;
+			case "BarTender":
+			actions.Add("Bite");
+			actions.Add("BottleToss");
+			actions.Add("Blank");
+			maxHealth = 8;
+			dodgeChance = 1;
 				break;
 
 		}
@@ -79,8 +88,11 @@ public partial class Enemy : Node2D
 			case "Lunge":
 			player.Call("TakeDamage", 1, "Corrosion");
 				break;
+			case "BottleToss":
+			player.Call("TakeDamage", 0, "Poison");
+				break;
 		}
-		attackTimer.Start(-3);
+		attackTimer.Start(GD.RandRange(1.0, 3.0));
 	}
 	public void TakeDamage(int damage)
 	{

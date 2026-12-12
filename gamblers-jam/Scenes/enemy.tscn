@@ -81,7 +81,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_haro7")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Bite",
 "speed": 10.0
 }, {
@@ -103,7 +103,7 @@ fX = NodePath("FX")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=602728023]
 sprite_frames = SubResource("SpriteFrames_vk7b5")
-animation = &"Blank"
+animation = &"Bat"
 
 [node name="Button" type="Button" parent="." unique_id=132909934]
 offset_left = -9.0
@@ -122,4 +122,4 @@ texture_progress = ExtResource("4_0830c")
 
 [node name="FX" type="AnimatedSprite2D" parent="." unique_id=1132379064]
 sprite_frames = SubResource("SpriteFrames_rllud")
-animation = &"Blank"
+animation = &"Bite"

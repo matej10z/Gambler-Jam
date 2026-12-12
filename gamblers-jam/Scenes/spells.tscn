@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bdumioecbdfat"]
+
+[ext_resource type="FontFile" uid="uid://b0c82iug7a270" path="res://Sprites/_bitmap_font____romulus_by_pix3m-d6aokem.ttf" id="1_aeqr1"]
+
+[node name="Spells" type="Node2D" unique_id=1484410947]
+
+[node name="Label" type="Label" parent="." unique_id=1338976425]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("1_aeqr1")
+
+[node name="SpellA" type="TextureButton" parent="." unique_id=494336979]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SpellB" type="TextureButton" parent="." unique_id=220819252]
+offset_right = 40.0
+offset_bottom = 40.0

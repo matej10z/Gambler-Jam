@@ -74,6 +74,7 @@ public partial class SlotMachine : Node2D
 		{
 			anim.Play("Idle");
 		}
+		GD.Print(slot1expended);
 	}
 	public void LoadWheel(List<string> newWheel, string wheelToSwicth)
 	{
@@ -120,18 +121,21 @@ public partial class SlotMachine : Node2D
 				if (slot1expended == false)
 					{
 						Action(slot1Status);
+						slot1expended = true;
 					}
 					break;
 				case "2":
 				if (slot2expended == false)
 					{
 						Action(slot2Status);
+						slot2expended = true;
 					}
 					break;
 				case "3":
 				if (slot3expended == false)
 					{
 						Action(slot3Status);
+						slot3expended = true;
 					}
 					break;
 			}
@@ -201,6 +205,7 @@ public partial class SlotMachine : Node2D
 				enemy.Call("TakeDamage", diamondDamage * 3);
 					break;
 			}
+			pickingTarget = false;
 		}
 	}
 	public string GetCardType(string card)
