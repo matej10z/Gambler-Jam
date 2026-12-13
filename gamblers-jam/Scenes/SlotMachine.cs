@@ -73,9 +73,9 @@ public partial class SlotMachine : Node2D
 		slot1.Clear();
 		slot2.Clear();
 		slot3.Clear();
-		slot1.AddRange(new[]{"Chip2", "Blank", "Diamond2", "Blank"});
+		slot1.AddRange(new[]{"Spade2", "Blank", "Diamond2", "Blank"});
 		slot2.AddRange(new[]{"Diamond2", "Diamond1", "Diamond3", "Spade2"});
-		slot3.AddRange(new[]{"Spade3", "Blank", "Diamond1", "Chip1"});
+		slot3.AddRange(new[]{"Spade3", "Blank", "Diamond1", "Clubs1"});
 	}
 
 	public override void _Process(double delta)
@@ -247,6 +247,12 @@ public partial class SlotMachine : Node2D
 					case "Diamond3":
 				enemy.Call("TakeDamage", diamondDamage * 3);
 					break;
+				case "Clubs1":
+				foreach(Enemy enemyd in floorManager.GetEnemies())
+				{
+					enemyd.TakeDamage(1);
+				}
+					break;
 			}
 			pickingTarget = false;
 		}
@@ -261,7 +267,6 @@ public partial class SlotMachine : Node2D
 	}
 	public void Bonus(string status)
 	{
-		GD.Print("BOnus");
 		switch (GetCardType(status))
 		{
 			case "Diamond":

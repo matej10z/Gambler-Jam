@@ -21,7 +21,6 @@ health = 20
 position = Vector2(13, -9)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=853622037]
-visible = false
 z_index = -2
 offset_left = -164.0
 offset_top = -96.0

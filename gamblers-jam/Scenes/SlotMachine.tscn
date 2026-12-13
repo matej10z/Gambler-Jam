@@ -90,6 +90,10 @@ region = Rect2(126, 0, 21, 60)
 atlas = ExtResource("16_mjnmi")
 region = Rect2(147, 0, 21, 60)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_35dae"]
+atlas = ExtResource("16_mjnmi")
+region = Rect2(168, 0, 21, 60)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_0sinn"]
 atlas = ExtResource("16_mjnmi")
 region = Rect2(0, 0, 21, 60)
@@ -234,6 +238,14 @@ animations = [{
 }],
 "loop": 0,
 "name": &"Chip2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_35dae")
+}],
+"loop": 1,
+"name": &"Clubs1",
 "speed": 5.0
 }, {
 "frames": [{
@@ -525,7 +537,7 @@ libraries/ = SubResource("AnimationLibrary_mjnmi")
 [node name="Wheel1Anim" type="AnimatedSprite2D" parent="." unique_id=1058357159]
 position = Vector2(-28, -11)
 sprite_frames = SubResource("SpriteFrames_vk7b5")
-animation = &"Spin2"
+animation = &"Blank"
 
 [node name="Wheel2Anim" type="AnimatedSprite2D" parent="." unique_id=1768456388]
 position = Vector2(0, -11)
@@ -594,6 +606,7 @@ stream = ExtResource("21_0sinn")
 stream = ExtResource("21_mc7p0")
 
 [node name="Label" type="Label" parent="." unique_id=1368985207]
+visible = false
 offset_left = -20.0
 offset_top = 44.0
 offset_right = 23.0

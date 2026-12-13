@@ -32,7 +32,7 @@ public partial class FloorManager : Node2D
 	ColorRect Whiteout;
 	Spells spells;
 	SlotMachine slotMachine;
-	List<string> encounters = new List<string> {"Diamond2", "Diamond2", "Diamond3", "Spade2"};
+	List<string> encounters = new List<string> {"Diamond2", "Diamond2", "Diamond3", "Spade2", "Spade3", "Spade5", "Diamond3", "Clubs1"};
 	public override void _Ready()
 	{
 		Blackout.Visible = false;
@@ -106,6 +106,7 @@ public partial class FloorManager : Node2D
 			floor = 1;
 		}
 		NewFloor();
+		start.Visible = false;
 		//Encounter();
 		
 	}
@@ -130,16 +131,19 @@ public partial class FloorManager : Node2D
 			case"Diamond3":
 			inventory.stashInv.Add(option);
 			break;
-			case"Clubs3":
+			case"Spade2":
 			inventory.stashInv.Add(option);
 			break;
-			case"Clubs4":
+			case"Spade3":
 			inventory.stashInv.Add(option);
 			break;
-			case"Chips1":
+			case"Spade5":
 			inventory.stashInv.Add(option);
 			break;
 			case"Chips2":
+			inventory.stashInv.Add(option);
+			break;
+			case"Clubs1":
 			inventory.stashInv.Add(option);
 			break;
 			case"Health1":
@@ -170,20 +174,27 @@ public partial class FloorManager : Node2D
 				break;
 			case 3:
 			enemy2.ProcessMode = ProcessModeEnum.Inherit;
-			enemy3.ProcessMode = ProcessModeEnum.Inherit;
+			enemy4.ProcessMode = ProcessModeEnum.Inherit;
 			enemy2.Reset("BarTender");
 			enemy4.Reset("Bat");
-			enemy2.health = 0;
+			enemy3.health = 0;
 			enemy4.health = 0;
 				break;
 			case 4:
-			enemy1.Call("Reset", "Ghoul");
+			enemy1.ProcessMode = ProcessModeEnum.Inherit;
+			enemy2.ProcessMode = ProcessModeEnum.Inherit;
+			enemy3.ProcessMode = ProcessModeEnum.Inherit;
+			enemy4.ProcessMode = ProcessModeEnum.Inherit;
+			enemy1.Reset("Ghoul");
+			enemy2.Reset("Ghoul");
+			enemy3.Reset("Harpy");
+			enemy4.Reset("Bat");
 				break;
 			case 5:
 			enemy1.Reset("Boss");
 				break;
 			case 6:
-
+			Victory();
 				break;
 		}
 		inventory.Hide();
@@ -223,5 +234,6 @@ public partial class FloorManager : Node2D
 		start.Visible = true;
 		inventory.Show();
 		inventory.ResetSwaps();
+		start.Visible = true;
 	}
 }
