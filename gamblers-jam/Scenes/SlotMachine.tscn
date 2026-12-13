@@ -17,7 +17,11 @@
 [ext_resource type="Texture2D" uid="uid://ljkyw71srabb" path="res://Sprites/Wheel-Sheet.png" id="9_glh05"]
 [ext_resource type="FontFile" uid="uid://b0c82iug7a270" path="res://Sprites/_bitmap_font____romulus_by_pix3m-d6aokem.ttf" id="11_7juld"]
 [ext_resource type="Texture2D" uid="uid://bnajfqro37een" path="res://Sprites/WheelIcons-Sheet.png" id="16_mjnmi"]
+[ext_resource type="Texture2D" uid="uid://brv7opkhhwdsg" path="res://Sprites/PlayerHealthBar Back.png" id="19_gynv6"]
 [ext_resource type="Texture2D" uid="uid://kod8fov45mjg" path="res://Sprites/Slotmachine-Sheet.png" id="19_xlxob"]
+[ext_resource type="Texture2D" uid="uid://bq284r7cbotir" path="res://Sprites/PlayerHealthBar Front.png" id="20_mc7p0"]
+[ext_resource type="AudioStream" uid="uid://bvcsocsji57tx" path="res://Sounds/Pip.wav" id="21_0sinn"]
+[ext_resource type="AudioStream" uid="uid://qp2a042tkljf" path="res://Sounds/Gaster.wav" id="21_mc7p0"]
 
 [sub_resource type="Animation" id="Animation_ekyhq"]
 resource_name = "Hover"
@@ -220,7 +224,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gynv6")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Chip1",
 "speed": 5.0
 }, {
@@ -228,7 +232,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mc7p0")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Chip2",
 "speed": 5.0
 }, {
@@ -236,7 +240,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0sinn")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Diamond1",
 "speed": 5.0
 }, {
@@ -244,7 +248,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ekyhq")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Diamond2",
 "speed": 5.0
 }, {
@@ -252,7 +256,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_akrk8")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Diamond3",
 "speed": 5.0
 }, {
@@ -260,7 +264,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8dfvw")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Spade2",
 "speed": 5.0
 }, {
@@ -268,7 +272,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6oclk")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Spade3",
 "speed": 5.0
 }, {
@@ -276,7 +280,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_82gwb")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Spade5",
 "speed": 5.0
 }, {
@@ -494,7 +498,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="SlotMachine" type="Node2D" unique_id=715336859 node_paths=PackedStringArray("crank", "wheel1Button", "wheel2Button", "wheel3Button", "anim", "shields", "cooldown")]
+[node name="SlotMachine" type="Node2D" unique_id=715336859 node_paths=PackedStringArray("crank", "wheel1Button", "wheel2Button", "wheel3Button", "anim", "shields", "cooldown", "hpBar", "spinSFX", "selectSFX", "bonus")]
 script = ExtResource("1_bstdy")
 crank = NodePath("CrankBall")
 wheel1Button = NodePath("Wheel1Button")
@@ -503,6 +507,10 @@ wheel3Button = NodePath("Wheel3Button")
 anim = NodePath("Anim")
 shields = NodePath("Shields")
 cooldown = NodePath("Cooldown")
+hpBar = NodePath("HealthBar")
+spinSFX = NodePath("SpinSFX")
+selectSFX = NodePath("SelectSFX")
+bonus = NodePath("Label")
 
 [node name="CrankBall" type="TextureButton" parent="." unique_id=574064435]
 offset_left = 45.0
@@ -517,7 +525,7 @@ libraries/ = SubResource("AnimationLibrary_mjnmi")
 [node name="Wheel1Anim" type="AnimatedSprite2D" parent="." unique_id=1058357159]
 position = Vector2(-28, -11)
 sprite_frames = SubResource("SpriteFrames_vk7b5")
-animation = &"Blank"
+animation = &"Spin2"
 
 [node name="Wheel2Anim" type="AnimatedSprite2D" parent="." unique_id=1768456388]
 position = Vector2(0, -11)
@@ -534,23 +542,26 @@ offset_left = -40.0
 offset_top = -33.0
 offset_right = -18.0
 offset_bottom = 13.0
+flat = true
 
 [node name="Wheel2Button" type="Button" parent="." unique_id=1055503610]
 offset_left = -11.0
 offset_top = -34.0
 offset_right = 10.0
 offset_bottom = 13.0
+flat = true
 
 [node name="Wheel3Button" type="Button" parent="." unique_id=566384641]
 offset_left = 19.0
 offset_top = -34.0
 offset_right = 40.0
 offset_bottom = 12.0
+flat = true
 
 [node name="Shields" type="Label" parent="." unique_id=416081996]
 offset_left = -39.0
 offset_top = 25.0
-offset_right = -26.0
+offset_right = -25.0
 offset_bottom = 39.0
 theme_override_fonts/font = ExtResource("11_7juld")
 horizontal_alignment = 1
@@ -567,3 +578,24 @@ animation = &"Crank"
 frame = 4
 frame_progress = 1.0
 centered = false
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=441794489]
+offset_left = -23.0
+offset_top = 25.0
+offset_right = 38.0
+offset_bottom = 46.0
+texture_under = ExtResource("19_gynv6")
+texture_progress = ExtResource("20_mc7p0")
+
+[node name="SelectSFX" type="AudioStreamPlayer" parent="." unique_id=725928336]
+stream = ExtResource("21_0sinn")
+
+[node name="SpinSFX" type="AudioStreamPlayer" parent="." unique_id=1577665349]
+stream = ExtResource("21_mc7p0")
+
+[node name="Label" type="Label" parent="." unique_id=1368985207]
+offset_left = -20.0
+offset_top = 44.0
+offset_right = 23.0
+offset_bottom = 58.0
+theme_override_fonts/font = ExtResource("11_7juld")

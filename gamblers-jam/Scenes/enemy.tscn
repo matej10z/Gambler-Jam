@@ -3,8 +3,11 @@
 [ext_resource type="Script" uid="uid://cjmsmis0885ld" path="res://Scripts/Enemy.cs" id="1_1f0kj"]
 [ext_resource type="Texture2D" uid="uid://82ac5obfdk8x" path="res://Sprites/Ghoul.png" id="1_hghv2"]
 [ext_resource type="Texture2D" uid="uid://bfyg73s7c0dbk" path="res://Sprites/Ball Bat-Sheet.png" id="2_0830c"]
+[ext_resource type="AudioStream" uid="uid://dh0m5154cfqyi" path="res://Sounds/Short explosion.wav" id="2_auwsv"]
 [ext_resource type="Texture2D" uid="uid://6p14blt1rx5j" path="res://Sprites/HealthBack.png" id="3_287tu"]
+[ext_resource type="Texture2D" uid="uid://b6bc7gs8k7v42" path="res://Sprites/Harpy.png" id="4_1dp5w"]
 [ext_resource type="Texture2D" uid="uid://bhx6csdcoe7jw" path="res://Sprites/HealthFront.png" id="4_0830c"]
+[ext_resource type="Texture2D" uid="uid://ildrb7ybrbrt" path="res://Sprites/TheBoss.png" id="6_8uf12"]
 [ext_resource type="Texture2D" uid="uid://cyioy7bltqm0y" path="res://Sprites/Effects-Sheet.png" id="6_ghaa6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ghaa6"]
@@ -18,6 +21,14 @@ region = Rect2(60, 0, 60, 60)
 [sub_resource type="AtlasTexture" id="AtlasTexture_1f0kj"]
 atlas = ExtResource("1_hghv2")
 region = Rect2(0, 0, 24, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ta2yt"]
+atlas = ExtResource("4_1dp5w")
+region = Rect2(0, 0, 57, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4x7e"]
+atlas = ExtResource("6_8uf12")
+region = Rect2(0, 0, 115, 95)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vk7b5"]
 animations = [{
@@ -43,6 +54,22 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Ghoul",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ta2yt")
+}],
+"loop": 1,
+"name": &"Harpy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4x7e")
+}],
+"loop": 1,
+"name": &"new_animation",
 "speed": 5.0
 }]
 
@@ -94,22 +121,21 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Enemy" type="Node2D" unique_id=874529758 node_paths=PackedStringArray("anim", "fX")]
+[node name="Enemy" type="Node2D" unique_id=874529758 node_paths=PackedStringArray("anim", "fX", "audio")]
 script = ExtResource("1_1f0kj")
 anim = NodePath("Sprite")
 fX = NodePath("FX")
+audio = NodePath("Sound")
+
+[node name="Sound" type="AudioStreamPlayer" parent="." unique_id=214484441]
+stream = ExtResource("2_auwsv")
+volume_db = 10.0
 
 [node name="Timer" type="Timer" parent="." unique_id=1198651629]
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=602728023]
 sprite_frames = SubResource("SpriteFrames_vk7b5")
-animation = &"Bat"
-
-[node name="Button" type="Button" parent="." unique_id=132909934]
-offset_left = -9.0
-offset_top = -16.0
-offset_right = 7.0
-offset_bottom = 15.0
+animation = &"new_animation"
 
 [node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1647411097]
 offset_left = -22.0
@@ -123,3 +149,10 @@ texture_progress = ExtResource("4_0830c")
 [node name="FX" type="AnimatedSprite2D" parent="." unique_id=1132379064]
 sprite_frames = SubResource("SpriteFrames_rllud")
 animation = &"Bite"
+
+[node name="Button" type="Button" parent="." unique_id=530860815]
+offset_left = -14.0
+offset_top = -13.0
+offset_right = 13.0
+offset_bottom = 20.0
+flat = true

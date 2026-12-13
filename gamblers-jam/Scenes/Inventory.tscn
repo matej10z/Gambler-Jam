@@ -2,14 +2,16 @@
 
 [ext_resource type="Script" uid="uid://52aa13cefdf" path="res://Scripts/Inventory.cs" id="1_4v8qb"]
 [ext_resource type="PackedScene" uid="uid://be87i8inhfdq4" path="res://Scenes/invetory_slot.tscn" id="2_jbd0o"]
+[ext_resource type="Texture2D" uid="uid://ea084jeo40b3" path="res://Sprites/Inventory.png" id="3_1pi3o"]
 [ext_resource type="FontFile" uid="uid://b0c82iug7a270" path="res://Sprites/_bitmap_font____romulus_by_pix3m-d6aokem.ttf" id="3_4v8qb"]
 
-[node name="Inventory" type="Node2D" unique_id=1725812645 node_paths=PackedStringArray("stash", "wheels", "swapsText")]
+[node name="Inventory" type="Node2D" unique_id=1725812645 node_paths=PackedStringArray("stash", "wheels", "swapsText", "open")]
 script = ExtResource("1_4v8qb")
 CellScene = ExtResource("2_jbd0o")
 stash = NodePath("Stash")
 wheels = NodePath("Wheels")
 swapsText = NodePath("Swaps")
+open = NodePath("Open")
 
 [node name="Stash" type="GridContainer" parent="." unique_id=837892115]
 anchors_preset = 6
@@ -19,6 +21,7 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 grow_horizontal = 0
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Wheels" type="GridContainer" parent="." unique_id=2029870395]
 anchors_preset = 8
@@ -32,10 +35,14 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
-[node name="Open" type="TextureButton" parent="." unique_id=1297481916]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Open" type="TextureButton" parent="." unique_id=1832655052]
+offset_left = 97.0
+offset_top = 47.0
+offset_right = 170.0
+offset_bottom = 80.0
+texture_normal = ExtResource("3_1pi3o")
 
 [node name="Swaps" type="Label" parent="." unique_id=1072933811]
 offset_left = -20.0

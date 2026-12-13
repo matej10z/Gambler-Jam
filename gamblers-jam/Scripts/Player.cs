@@ -6,7 +6,7 @@ public partial class Player : Node2D
 {
 	[Export]
 	public int health;
-	public int maxHealth;
+	public int maxHealth = 2;
 	public int shields;
 	public int mana;
 	bool poisoned = true;
@@ -17,8 +17,8 @@ public partial class Player : Node2D
 	public override void _Ready()
 	{
 		slotMachine = GetNode<Node2D>("/root/Node2D/SlotMachine");
-		slotMachine.Call("UpdateShields", 2);
 		poisonTimer.Timeout += PoisonTimeOut;
+		health = maxHealth;
 	}
 
 	void PoisonTimeOut()
@@ -37,7 +37,6 @@ public partial class Player : Node2D
 	}
 	public void TakeDamage(int damage, string special)
 	{
-		GD.Print(damage);
 		switch (special)
 		{
 			case "Poison":
@@ -51,13 +50,17 @@ public partial class Player : Node2D
 		if(shields >= damage)
 		{
 			shields -= damage;
-			slotMachine.Call("UpdateShields", -damage);
+			//slotMachine.Call("UpdateShields", -damage);
 		}
-		else if (shields < damage)
+		else if (shields < damage && shields != 0)
 		{
 			health -= (damage - shields);
 			shields -= damage;
 			shields = 0;
+		}
+		else if (shields == 0)
+		{
+			health -= damage;
 		}
 		
 	}

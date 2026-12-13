@@ -14,17 +14,22 @@ public partial class Inventory : Node2D
 	GridContainer wheels;
 	[Export]
 	Label swapsText;
+	[Export]
+	TextureButton open;
 	SlotMachine slotMachine;
 	InvetorySlot selectedStash;
+	bool inventoryOpened;
 	int swaps;
 	public int maxSwaps = 3;
 	string selected;
 	bool hasSelected;
-	public List<string> stashInv = new List<string>(){"Diamond2", "Spade2"};
+	public List<string> stashInv = new List<string>(){};
 	List<string> slotInv = new List<string>();
 	public override void _Ready()
 	{
 		slotMachine = GetNode<SlotMachine>("/root/Node2D/SlotMachine");
+		swapsText.Visible = false;
+		open.Pressed += OpenPressed;
 		//ResetSwaps();
 		//OpenInventory();
 		stash.Position = new Vector2(this.Position.X + 150, stash.Position.Y);
@@ -33,8 +38,30 @@ public partial class Inventory : Node2D
     {
 		swapsText.Text = ($"{swaps} / {maxSwaps}");
     }
+	public void Show()
+	{
+		open.Visible = true;
+	}
+	public void Hide()
+	{
+		open.Visible = false;
+	}
+	public void OpenPressed()
+	{
+		if (inventoryOpened == true)
+		{
+			CloseInventory();
+		}
+		else
+		{
+			OpenInventory();
+		}
+	}
 	public void OpenInventory()
 	{
+		inventoryOpened = true;
+		Visible = true;
+		swapsText.Visible = false;
 		wheels.Columns = 4;
 		stash.Columns = 2;
 		slotInv = slotMachine.GetInventory2();
@@ -45,10 +72,12 @@ public partial class Inventory : Node2D
 			cell.CellClicked += OnCellClicked;
 			wheels.AddChild(cell);
 		}
+		swapsText.Visible = true;
 		OpenStash();
 	}
 	public void CloseInventory()
 	{
+		swapsText.Visible = false;
 		foreach (Node child in stash.GetChildren())
 		{
 			child.QueueFree();
@@ -57,6 +86,7 @@ public partial class Inventory : Node2D
 		{
 			child.QueueFree();
 		}
+		inventoryOpened = false;
 	}
 	private void OnCellClicked(int index, InvetorySlot cell)
 	{

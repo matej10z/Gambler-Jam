@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dh0m5154cfqyi"
+path="res://.godot/imported/Short explosion.wav-504b4eea7a137244ccadb3f6bea9f6d4.sample"
+
+[deps]
+
+source_file="res://Sounds/Short explosion.wav"
+dest_files=["res://.godot/imported/Short explosion.wav-504b4eea7a137244ccadb3f6bea9f6d4.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

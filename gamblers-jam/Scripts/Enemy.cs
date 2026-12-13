@@ -14,6 +14,8 @@ public partial class Enemy : Node2D
 	AnimatedSprite2D anim;
 	[Export]
 	AnimatedSprite2D fX;
+	[Export]
+	AudioStreamPlayer audio;
 	Node2D player;
 	Node2D slotMachine;
 	Button button;
@@ -46,6 +48,7 @@ public partial class Enemy : Node2D
 	}
 	public void Reset(string nameGive)
 	{
+		Visible = true;
 		actions.Clear();
 		name = nameGive;
 		switch (name)
@@ -71,6 +74,19 @@ public partial class Enemy : Node2D
 			maxHealth = 8;
 			dodgeChance = 1;
 				break;
+			case "Harpy":
+			actions.Add("Bite");
+			actions.Add("StrongBite");
+			actions.Add("Lunge");
+			maxHealth = 8;
+			dodgeChance = 2;
+				break;
+			case "Boss":
+			actions.Add("StrongBite");
+			actions.Add("Lunge");
+			maxHealth = 16;
+			dodgeChance = 2;
+				break;
 
 		}
 		health = maxHealth;
@@ -84,6 +100,8 @@ public partial class Enemy : Node2D
 			case "Bite":
 			player.Call("TakeDamage", 2, "Blank");
 			fX.Play("Bite");
+			audio.Play();
+			audio.PitchScale = (float)GD.RandRange(0.95, 1.05);
 				break;
 			case "Lunge":
 			player.Call("TakeDamage", 1, "Corrosion");
@@ -92,11 +110,18 @@ public partial class Enemy : Node2D
 			player.Call("TakeDamage", 0, "Poison");
 				break;
 		}
-		attackTimer.Start(GD.RandRange(1.0, 3.0));
+		if (name != "Boss")
+		{
+			attackTimer.Start(GD.RandRange(3.0, 4.0));
+		}
+		else
+		{
+			attackTimer.Start(GD.RandRange(1.0, 2.0));
+		}
+		
 	}
 	public void TakeDamage(int damage)
 	{
-		GD.Print("hit");
 		if (GD.RandRange(1, 10) <= dodgeChance)
 		{
 			GD.Print("Dodged");

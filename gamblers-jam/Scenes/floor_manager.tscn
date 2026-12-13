@@ -1,17 +1,25 @@
 [gd_scene format=3 uid="uid://b2hp7vingjnvs"]
 
 [ext_resource type="Script" uid="uid://d6bo6fmgd7tj" path="res://Scripts/FloorManager.cs" id="1_ews86"]
+[ext_resource type="Texture2D" uid="uid://dbfdn7bcli1gu" path="res://Sprites/StartButton.png" id="2_5shq4"]
 [ext_resource type="Texture2D" uid="uid://pgkvrrqkmjbd" path="res://Sprites/Blank.png" id="2_wstqo"]
+[ext_resource type="FontFile" uid="uid://b0c82iug7a270" path="res://Sprites/_bitmap_font____romulus_by_pix3m-d6aokem.ttf" id="4_l1l1y"]
 
-[node name="FloorManager" type="Node2D" unique_id=1948626104 node_paths=PackedStringArray("start", "optionAButton", "optionBButton")]
+[node name="FloorManager" type="Node2D" unique_id=1948626104 node_paths=PackedStringArray("start", "optionAButton", "optionBButton", "Blackout", "Whiteout")]
 script = ExtResource("1_ews86")
 start = NodePath("StartButton")
 optionAButton = NodePath("OptionA")
 optionBButton = NodePath("OptionB")
+Blackout = NodePath("Blackout")
+Whiteout = NodePath("Whiteout")
 
 [node name="StartButton" type="TextureButton" parent="." unique_id=1983431869]
-offset_right = 40.0
-offset_bottom = 40.0
+z_index = 5
+offset_left = 21.0
+offset_top = 58.0
+offset_right = 82.0
+offset_bottom = 98.0
+texture_normal = ExtResource("2_5shq4")
 
 [node name="OptionA" type="TextureButton" parent="." unique_id=1527762686]
 offset_right = 40.0
@@ -24,3 +32,45 @@ offset_top = -1.0
 offset_right = 117.0
 offset_bottom = 39.0
 texture_normal = ExtResource("2_wstqo")
+
+[node name="Blackout" type="ColorRect" parent="." unique_id=1495762361]
+visible = false
+z_index = 4
+offset_left = -323.0
+offset_top = -183.0
+offset_right = 434.0
+offset_bottom = 311.0
+mouse_filter = 2
+color = Color(0.043137256, 0.0627451, 0.08627451, 1)
+
+[node name="Win" type="Label" parent="Blackout" unique_id=1636790934]
+layout_mode = 0
+offset_left = 255.0
+offset_top = 162.0
+offset_right = 495.0
+offset_bottom = 211.0
+theme_override_colors/font_color = Color(0.8901961, 0.8666667, 0.81960785, 1)
+theme_override_fonts/font = ExtResource("4_l1l1y")
+text = "PERISHED
+-your greed was your downfall-"
+horizontal_alignment = 1
+
+[node name="Whiteout" type="ColorRect" parent="." unique_id=1228092802]
+visible = false
+offset_left = -342.0
+offset_top = -176.0
+offset_right = 508.0
+offset_bottom = 434.0
+color = Color(0.043137256, 0.0627451, 0.08627451, 1)
+
+[node name="Win2" type="Label" parent="Whiteout" unique_id=236466047]
+layout_mode = 0
+offset_left = 274.0
+offset_top = 155.0
+offset_right = 514.0
+offset_bottom = 204.0
+theme_override_colors/font_color = Color(0.8901961, 0.8666667, 0.81960785, 1)
+theme_override_fonts/font = ExtResource("4_l1l1y")
+text = "VICTORY
+-your are now the new king of greed-"
+horizontal_alignment = 1

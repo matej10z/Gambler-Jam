@@ -15,6 +15,7 @@ position = Vector2(-105, 3)
 
 [node name="Player" parent="." unique_id=1225273705 instance=ExtResource("2_8vsrk")]
 position = Vector2(-51, 18)
+health = 20
 
 [node name="Enemy" parent="." unique_id=874529758 instance=ExtResource("3_c77c4")]
 position = Vector2(13, -9)
@@ -43,7 +44,7 @@ position = Vector2(88, -3)
 position = Vector2(17, -64)
 
 [node name="Enemy4" parent="." unique_id=820459270 instance=ExtResource("3_c77c4")]
-position = Vector2(93, -59)
+position = Vector2(98, -61)
 
 [node name="Inventory" parent="." unique_id=1725812645 instance=ExtResource("5_ymtjv")]
 position = Vector2(0, 1)
