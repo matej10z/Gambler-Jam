@@ -9,7 +9,7 @@ public partial class Player : Node2D
 	public int maxHealth = 40;
 	public int shields;
 	public int mana;
-	bool poisoned = true;
+	public bool poisoned = true;
 	int poisonDamage = 1;
 	Node2D slotMachine;
 	[Export]

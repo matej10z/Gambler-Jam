@@ -4,9 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://dbfdn7bcli1gu" path="res://Sprites/StartButton.png" id="2_5shq4"]
 [ext_resource type="Texture2D" uid="uid://pgkvrrqkmjbd" path="res://Sprites/Blank.png" id="2_wstqo"]
 [ext_resource type="FontFile" uid="uid://b0c82iug7a270" path="res://Sprites/_bitmap_font____romulus_by_pix3m-d6aokem.ttf" id="4_l1l1y"]
+[ext_resource type="Texture2D" uid="uid://jqd0vya7ytiv" path="res://Sprites/Dealer.png" id="5_3gdmy"]
 
-[node name="FloorManager" type="Node2D" unique_id=1948626104 node_paths=PackedStringArray("start", "optionAButton", "optionBButton", "Blackout", "Whiteout")]
+[node name="FloorManager" type="Node2D" unique_id=1948626104 node_paths=PackedStringArray("dealer", "start", "optionAButton", "optionBButton", "Blackout", "Whiteout")]
 script = ExtResource("1_ews86")
+dealer = NodePath("Dealer")
 start = NodePath("StartButton")
 optionAButton = NodePath("OptionA")
 optionBButton = NodePath("OptionB")
@@ -18,19 +20,20 @@ z_index = 5
 offset_left = 21.0
 offset_top = 58.0
 offset_right = 82.0
-offset_bottom = 98.0
+offset_bottom = 84.0
 texture_normal = ExtResource("2_5shq4")
 
 [node name="OptionA" type="TextureButton" parent="." unique_id=1527762686]
+z_index = 1
 offset_right = 40.0
 offset_bottom = 40.0
 texture_normal = ExtResource("2_wstqo")
 
 [node name="OptionB" type="TextureButton" parent="." unique_id=1211345765]
-offset_left = 77.0
-offset_top = -1.0
-offset_right = 117.0
-offset_bottom = 39.0
+z_index = 1
+offset_left = 59.0
+offset_right = 99.0
+offset_bottom = 40.0
 texture_normal = ExtResource("2_wstqo")
 
 [node name="Blackout" type="ColorRect" parent="." unique_id=1495762361]
@@ -57,6 +60,7 @@ horizontal_alignment = 1
 
 [node name="Whiteout" type="ColorRect" parent="." unique_id=1228092802]
 visible = false
+z_index = 4
 offset_left = -342.0
 offset_top = -176.0
 offset_right = 508.0
@@ -74,3 +78,18 @@ theme_override_fonts/font = ExtResource("4_l1l1y")
 text = "VICTORY
 -your are now the new king of greed-"
 horizontal_alignment = 1
+
+[node name="Dealer" type="Sprite2D" parent="." unique_id=166674988]
+position = Vector2(-29, -41)
+texture = ExtResource("5_3gdmy")
+centered = false
+
+[node name="Label" type="Label" parent="Dealer" unique_id=963269603]
+offset_left = 23.0
+offset_top = 83.0
+offset_right = 115.0
+offset_bottom = 106.0
+theme_override_colors/font_color = Color(0.8901961, 0.8666667, 0.81960785, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("4_l1l1y")
+text = "Pick only one!"

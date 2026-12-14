@@ -23,8 +23,10 @@ public partial class Inventory : Node2D
 	public int maxSwaps = 3;
 	string selected;
 	bool hasSelected;
+	int ib;
 	public List<string> stashInv = new List<string>(){};
 	List<string> slotInv = new List<string>();
+	List<string> tempSlotInv = new List<string>();
 	public override void _Ready()
 	{
 		slotMachine = GetNode<SlotMachine>("/root/Node2D/SlotMachine");
@@ -77,13 +79,32 @@ public partial class Inventory : Node2D
 	}
 	public void CloseInventory()
 	{
+		ib = 0;
+		tempSlotInv.Clear();
 		swapsText.Visible = false;
-		foreach (Node child in stash.GetChildren())
+		foreach (InvetorySlot child in stash.GetChildren())
 		{
 			child.QueueFree();
 		}
-		foreach (Node child in wheels.GetChildren())
+		foreach (InvetorySlot child in wheels.GetChildren())
 		{
+			ib++;
+			tempSlotInv.Add(child.type);
+			if (ib == 4)
+			{
+				slotMachine.LoadWheel(tempSlotInv, "1");
+				tempSlotInv.Clear();
+			}
+			else if (ib == 8)
+			{
+				slotMachine.LoadWheel(tempSlotInv, "2");
+				tempSlotInv.Clear();
+			}
+			else if (ib == 12)
+			{
+				slotMachine.LoadWheel(tempSlotInv, "3");
+				tempSlotInv.Clear();
+			}
 			child.QueueFree();
 		}
 		inventoryOpened = false;
@@ -92,20 +113,25 @@ public partial class Inventory : Node2D
 	{
 		if (hasSelected == true && swaps != 0)
 		{
+			
+			selected = cell.type;
 			hasSelected = false;
 			if (cell.type != "Blank")
 			{
-				GD.Print(swaps);
+				slotInv[cell.index - 1] = selectedStash.type;
+				cell.type = selectedStash.type;
+				selectedStash.type = selected;
 				stashInv.Remove(selectedStash.type);
-				stashInv.Add(cell.type);
-				selectedStash.type = cell.type;
+				stashInv.Add(selected);
+				//selectedStash.type = selected;
 			}
 			else
 			{
+				slotInv[cell.index - 1] = selectedStash.type;
+				cell.type = selectedStash.type;
 				stashInv.Remove(selectedStash.type);
 				selectedStash.QueueFree();
 			}
-			cell.type = selected;
 			cell.Setup(cell.index, cell.type);
 			selectedStash.Setup(selectedStash.index, selectedStash.type);
 			swaps -= 1;
@@ -138,8 +164,6 @@ public partial class Inventory : Node2D
 	{
 		selectedStash = cell;
 		hasSelected = true;
-		selected = cell.type;
-		GD.Print(cell);
 	}
 	public void ResetSwaps()
 	{

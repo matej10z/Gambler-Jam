@@ -5,10 +5,15 @@
 [ext_resource type="Texture2D" uid="uid://bfyg73s7c0dbk" path="res://Sprites/Ball Bat-Sheet.png" id="2_0830c"]
 [ext_resource type="AudioStream" uid="uid://dh0m5154cfqyi" path="res://Sounds/Short explosion.wav" id="2_auwsv"]
 [ext_resource type="Texture2D" uid="uid://6p14blt1rx5j" path="res://Sprites/HealthBack.png" id="3_287tu"]
+[ext_resource type="Texture2D" uid="uid://bv3qdeso8w4yc" path="res://Sprites/BarTender.png" id="3_po0sg"]
 [ext_resource type="Texture2D" uid="uid://b6bc7gs8k7v42" path="res://Sprites/Harpy.png" id="4_1dp5w"]
 [ext_resource type="Texture2D" uid="uid://bhx6csdcoe7jw" path="res://Sprites/HealthFront.png" id="4_0830c"]
 [ext_resource type="Texture2D" uid="uid://ildrb7ybrbrt" path="res://Sprites/TheBoss.png" id="6_8uf12"]
 [ext_resource type="Texture2D" uid="uid://cyioy7bltqm0y" path="res://Sprites/Effects-Sheet.png" id="6_ghaa6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vt4ob"]
+atlas = ExtResource("3_po0sg")
+region = Rect2(0, 0, 42, 61)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ghaa6"]
 atlas = ExtResource("2_0830c")
@@ -18,6 +23,10 @@ region = Rect2(0, 0, 60, 60)
 atlas = ExtResource("2_0830c")
 region = Rect2(60, 0, 60, 60)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4x7e"]
+atlas = ExtResource("6_8uf12")
+region = Rect2(0, 0, 115, 95)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_1f0kj"]
 atlas = ExtResource("1_hghv2")
 region = Rect2(0, 0, 24, 45)
@@ -26,12 +35,16 @@ region = Rect2(0, 0, 24, 45)
 atlas = ExtResource("4_1dp5w")
 region = Rect2(0, 0, 57, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_m4x7e"]
-atlas = ExtResource("6_8uf12")
-region = Rect2(0, 0, 115, 95)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_vk7b5"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vt4ob")
+}],
+"loop": 1,
+"name": &"BarTender",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ghaa6")
@@ -50,6 +63,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_m4x7e")
+}],
+"loop": 1,
+"name": &"Boss",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_1f0kj")
 }],
 "loop": 1,
@@ -62,14 +83,6 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Harpy",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_m4x7e")
-}],
-"loop": 1,
-"name": &"new_animation",
 "speed": 5.0
 }]
 
@@ -135,7 +148,7 @@ volume_db = 10.0
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=602728023]
 sprite_frames = SubResource("SpriteFrames_vk7b5")
-animation = &"new_animation"
+animation = &"Blank"
 
 [node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1647411097]
 offset_left = -22.0
@@ -149,6 +162,8 @@ texture_progress = ExtResource("4_0830c")
 [node name="FX" type="AnimatedSprite2D" parent="." unique_id=1132379064]
 sprite_frames = SubResource("SpriteFrames_rllud")
 animation = &"Bite"
+frame = 3
+frame_progress = 1.0
 
 [node name="Button" type="Button" parent="." unique_id=530860815]
 offset_left = -14.0

@@ -13,6 +13,8 @@ public partial class FloorManager : Node2D
 	Player player;
 	Inventory inventory;
 	[Export]
+	Sprite2D dealer;
+	[Export]
 	TextureButton start;
 	[Export]
 	TextureButton optionAButton;
@@ -93,16 +95,14 @@ public partial class FloorManager : Node2D
 	}
 	public void StartGame()
 	{
-		GD.Print("Reloading");
 		if (Blackout.Visible == true)
 		{
-			GD.Print("Reloading");
 			GetTree().ReloadCurrentScene();
-			GD.Print("Reloading");
 		}
 		if (floor == 0)
 		{
 			slotMachine.Start();
+			spells.Start();
 			floor = 1;
 		}
 		NewFloor();
@@ -178,7 +178,7 @@ public partial class FloorManager : Node2D
 			enemy2.Reset("BarTender");
 			enemy4.Reset("Bat");
 			enemy3.health = 0;
-			enemy4.health = 0;
+			enemy1.health = 0;
 				break;
 			case 4:
 			enemy1.ProcessMode = ProcessModeEnum.Inherit;
@@ -191,17 +191,24 @@ public partial class FloorManager : Node2D
 			enemy4.Reset("Bat");
 				break;
 			case 5:
+			enemy1.ProcessMode = ProcessModeEnum.Inherit;
 			enemy1.Reset("Boss");
 				break;
 			case 6:
 			Victory();
 				break;
 		}
+		spells.Start();
 		inventory.Hide();
 		encountered = false;
 	}
 	public void Encounter()
 	{
+		spells.Hide();
+		dealer.Visible = true;
+		slotMachine.slot1expended = true;
+		slotMachine.slot1expended = true;
+		slotMachine.slot1expended = true;
 		optionAButton.Visible = true;
 		optionBButton.Visible = true;
 		optionA = encounters[GD.RandRange(0, encounters.Count -1)];
@@ -216,6 +223,7 @@ public partial class FloorManager : Node2D
 		if (Blackout.Visible == false)
 		{
 			Blackout.Visible = true;
+			start.Visible = true;
 		}
 		
 	}
@@ -235,5 +243,6 @@ public partial class FloorManager : Node2D
 		inventory.Show();
 		inventory.ResetSwaps();
 		start.Visible = true;
+		dealer.Visible = false;
 	}
 }

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bl4t3i3kads4u"
-path="res://.godot/imported/diamondspellSelected.png-068903115fedb541e52b684ad021f76b.ctex"
+uid="uid://bhap7qwmmv3m2"
+path="res://.godot/imported/DiamondSpellSelected.png-34e1efb17544dd0aa07ef8a92d77b051.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/diamondspellSelected.png"
-dest_files=["res://.godot/imported/diamondspellSelected.png-068903115fedb541e52b684ad021f76b.ctex"]
+source_file="res://Sprites/DiamondSpellSelected.png"
+dest_files=["res://.godot/imported/DiamondSpellSelected.png-34e1efb17544dd0aa07ef8a92d77b051.ctex"]
 
 [params]
 

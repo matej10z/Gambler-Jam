@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cbya5uus5yupv"]
+
+[ext_resource type="Script" uid="uid://dv1qhb4p6bojd" path="res://Scenes/Pause.cs" id="1_l2mpd"]
+[ext_resource type="Texture2D" uid="uid://6u85mml8f3d6" path="res://Sprites/PauseButton.png" id="1_o80xk"]
+
+[node name="Pause" type="Node2D" unique_id=1200065656 node_paths=PackedStringArray("pauseButton")]
+script = ExtResource("1_l2mpd")
+pauseButton = NodePath("TextureButton")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=202453857]
+offset_right = 17.0
+offset_bottom = 21.0
+texture_normal = ExtResource("1_o80xk")

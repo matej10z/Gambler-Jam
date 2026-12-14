@@ -2,23 +2,27 @@
 
 [ext_resource type="FontFile" uid="uid://b0c82iug7a270" path="res://Sprites/_bitmap_font____romulus_by_pix3m-d6aokem.ttf" id="1_aeqr1"]
 [ext_resource type="Script" uid="uid://dk314q3gruc6p" path="res://Scripts/Spells.cs" id="1_n5t7d"]
+[ext_resource type="Texture2D" uid="uid://d26n8i5t5em5s" path="res://Sprites/ChipIcon.png" id="2_dl3mm"]
 
-[node name="Spells" type="Node2D" unique_id=1484410947]
+[node name="Spells" type="Node2D" unique_id=1484410947 node_paths=PackedStringArray("grid", "chipsLabel")]
 script = ExtResource("1_n5t7d")
+grid = NodePath("GridContainer")
+chipsLabel = NodePath("Chips")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=349968715]
+position = Vector2(1, -20)
+texture = ExtResource("2_dl3mm")
+centered = false
 
 [node name="Chips" type="Label" parent="." unique_id=1338976425]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 8.0
+offset_top = -18.0
+offset_right = 16.0
+offset_bottom = -4.0
+theme_override_colors/font_color = Color(0.8901961, 0.8666667, 0.81960785, 1)
 theme_override_fonts/font = ExtResource("1_aeqr1")
 
-[node name="SpellA" type="TextureButton" parent="." unique_id=494336979]
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1815854329]
 offset_right = 40.0
 offset_bottom = 40.0
-
-[node name="SpellB" type="TextureButton" parent="." unique_id=220819252]
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="SpellC" type="TextureButton" parent="." unique_id=1025046021]
-offset_right = 40.0
-offset_bottom = 40.0
+mouse_filter = 2

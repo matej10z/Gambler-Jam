@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://b0c82iug7a270" path="res://Sprites/_bitmap_font____romulus_by_pix3m-d6aokem.ttf" id="3_4v8qb"]
 
 [node name="Inventory" type="Node2D" unique_id=1725812645 node_paths=PackedStringArray("stash", "wheels", "swapsText", "open")]
+z_index = 5
 script = ExtResource("1_4v8qb")
 CellScene = ExtResource("2_jbd0o")
 stash = NodePath("Stash")

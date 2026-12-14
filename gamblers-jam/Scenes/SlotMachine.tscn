@@ -22,6 +22,9 @@
 [ext_resource type="Texture2D" uid="uid://bq284r7cbotir" path="res://Sprites/PlayerHealthBar Front.png" id="20_mc7p0"]
 [ext_resource type="AudioStream" uid="uid://bvcsocsji57tx" path="res://Sounds/Pip.wav" id="21_0sinn"]
 [ext_resource type="AudioStream" uid="uid://qp2a042tkljf" path="res://Sounds/Gaster.wav" id="21_mc7p0"]
+[ext_resource type="Texture2D" uid="uid://d3erpg8kdjvum" path="res://Sprites/Target.png" id="23_8dfvw"]
+[ext_resource type="Texture2D" uid="uid://cce05yfcdyij7" path="res://Sprites/Bonus-Sheet.png" id="23_akrk8"]
+[ext_resource type="Texture2D" uid="uid://cyioy7bltqm0y" path="res://Sprites/Effects-Sheet.png" id="24_8dfvw"]
 
 [sub_resource type="Animation" id="Animation_ekyhq"]
 resource_name = "Hover"
@@ -220,7 +223,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xlxob")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Blank",
 "speed": 5.0
 }, {
@@ -244,7 +247,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_35dae")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Clubs1",
 "speed": 5.0
 }, {
@@ -510,13 +513,65 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="SlotMachine" type="Node2D" unique_id=715336859 node_paths=PackedStringArray("crank", "wheel1Button", "wheel2Button", "wheel3Button", "anim", "shields", "cooldown", "hpBar", "spinSFX", "selectSFX", "bonus")]
+[sub_resource type="AtlasTexture" id="AtlasTexture_8n2y3"]
+atlas = ExtResource("23_8dfvw")
+region = Rect2(0, 0, 28, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_akrk8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8n2y3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1objn"]
+atlas = ExtResource("23_akrk8")
+region = Rect2(0, 0, 48, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2ftj"]
+atlas = ExtResource("23_akrk8")
+region = Rect2(48, 0, 48, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0b1l"]
+atlas = ExtResource("24_8dfvw")
+region = Rect2(80, 0, 20, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w2mxs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1objn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2ftj")
+}],
+"loop": 1,
+"name": &"Bonus",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0b1l")
+}],
+"loop": 1,
+"name": &"NoBonus",
+"speed": 5.0
+}]
+
+[node name="SlotMachine" type="Node2D" unique_id=715336859 node_paths=PackedStringArray("crank", "wheel1Button", "wheel2Button", "wheel3Button", "anim", "bonusButton", "bonusAnim", "mouseEffect", "shields", "cooldown", "hpBar", "spinSFX", "selectSFX", "bonus")]
 script = ExtResource("1_bstdy")
 crank = NodePath("CrankBall")
 wheel1Button = NodePath("Wheel1Button")
 wheel2Button = NodePath("Wheel2Button")
 wheel3Button = NodePath("Wheel3Button")
 anim = NodePath("Anim")
+bonusButton = NodePath("BonusButton")
+bonusAnim = NodePath("Bonus")
+mouseEffect = NodePath("MouseEffect")
 shields = NodePath("Shields")
 cooldown = NodePath("Cooldown")
 hpBar = NodePath("HealthBar")
@@ -537,7 +592,7 @@ libraries/ = SubResource("AnimationLibrary_mjnmi")
 [node name="Wheel1Anim" type="AnimatedSprite2D" parent="." unique_id=1058357159]
 position = Vector2(-28, -11)
 sprite_frames = SubResource("SpriteFrames_vk7b5")
-animation = &"Blank"
+animation = &"Chip1"
 
 [node name="Wheel2Anim" type="AnimatedSprite2D" parent="." unique_id=1768456388]
 position = Vector2(0, -11)
@@ -612,3 +667,20 @@ offset_top = 44.0
 offset_right = 23.0
 offset_bottom = 58.0
 theme_override_fonts/font = ExtResource("11_7juld")
+
+[node name="MouseEffect" type="AnimatedSprite2D" parent="." unique_id=153680266]
+z_index = 2
+position = Vector2(70, 19)
+sprite_frames = SubResource("SpriteFrames_akrk8")
+
+[node name="BonusButton" type="Button" parent="." unique_id=919534542]
+offset_left = -40.0
+offset_top = 47.0
+offset_right = 40.0
+offset_bottom = 55.0
+flat = true
+
+[node name="Bonus" type="AnimatedSprite2D" parent="." unique_id=958276105]
+position = Vector2(0, 51)
+sprite_frames = SubResource("SpriteFrames_w2mxs")
+animation = &"NoBonus"

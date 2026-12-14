@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bnwi36324b864" path="res://Scenes/enemy.tscn" id="3_c77c4"]
 [ext_resource type="PackedScene" uid="uid://b2hp7vingjnvs" path="res://Scenes/floor_manager.tscn" id="4_o15vh"]
 [ext_resource type="PackedScene" uid="uid://ch4s1t4a6nsed" path="res://Scenes/Inventory.tscn" id="5_ymtjv"]
+[ext_resource type="PackedScene" uid="uid://bdumioecbdfat" path="res://Scenes/spells.tscn" id="6_2a20n"]
 
 [node name="Node2D" type="Node2D" unique_id=806877012]
 
@@ -22,10 +23,10 @@ position = Vector2(13, -9)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=853622037]
 z_index = -2
-offset_left = -164.0
-offset_top = -96.0
-offset_right = 170.0
-offset_bottom = 100.0
+offset_left = -169.0
+offset_top = -102.0
+offset_right = 165.0
+offset_bottom = 94.0
 mouse_filter = 2
 color = Color(0.043137256, 0.0627451, 0.08627451, 1)
 
@@ -37,13 +38,16 @@ enemy3 = NodePath("../Enemy3")
 enemy4 = NodePath("../Enemy4")
 
 [node name="Enemy2" parent="." unique_id=179294525 instance=ExtResource("3_c77c4")]
-position = Vector2(88, -3)
+position = Vector2(78, -14)
 
 [node name="Enemy3" parent="." unique_id=371478051 instance=ExtResource("3_c77c4")]
-position = Vector2(17, -64)
+position = Vector2(1, -67)
 
 [node name="Enemy4" parent="." unique_id=820459270 instance=ExtResource("3_c77c4")]
-position = Vector2(98, -61)
+position = Vector2(73, -70)
 
 [node name="Inventory" parent="." unique_id=1725812645 instance=ExtResource("5_ymtjv")]
 position = Vector2(0, 1)
+
+[node name="Spells" parent="." unique_id=1484410947 instance=ExtResource("6_2a20n")]
+position = Vector2(96, -70)
